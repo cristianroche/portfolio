@@ -26,7 +26,7 @@ export function HomePage() {
       </div>
       <div className="hero-visual">
         <div className="hero-image-backdrop" />
-        <Image className="hero-portrait" src="/images/profile.png" alt="Cristian Roche" fill priority sizes="(max-width: 800px) 90vw, 40vw" />
+        <Image className="hero-portrait" src="/images/profile.png" alt="Cristian Roche" fill loading="eager" fetchPriority="high" sizes="(max-width: 800px) 90vw, 40vw" />
       </div>
     </section>
 

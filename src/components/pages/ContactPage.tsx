@@ -19,7 +19,7 @@ export function ContactPage() {
     <section className="contact-options wrap" aria-label="Professional contact methods">
       <a className="contact-option email-option" href={`mailto:${profile.email}`}><span className="contact-option-icon"><Mail size={20} aria-hidden="true" /></span><span className="contact-option-copy"><small>EMAIL</small><strong>{profile.email}</strong></span><ArrowUpRight size={18} aria-hidden="true" /></a>
       <a className="contact-option" href={profile.linkedin} target="_blank" rel="noreferrer"><span className="contact-option-icon"><Linkedin size={20} aria-hidden="true" /></span><span className="contact-option-copy"><small>LINKEDIN</small><strong>Connect with Cristian</strong></span><ArrowUpRight size={18} aria-hidden="true" /></a>
-      <a className="contact-option" href={resumeDownload.href} download={resumeDownload.filename}><span className="contact-option-icon"><Download size={20} aria-hidden="true" /></span><span className="contact-option-copy"><small>RÉSUMÉ</small><strong>Download résumé</strong></span><ArrowUpRight size={18} aria-hidden="true" /></a>
+      <a className="contact-option" href={resumeDownload.href} download={resumeDownload.filename}><span className="contact-option-icon"><Download size={20} aria-hidden="true" /></span><span className="contact-option-copy"><small>RÉSUMÉ</small><strong>Download resume</strong></span><ArrowUpRight size={18} aria-hidden="true" /></a>
     </section>
   </>;
 }

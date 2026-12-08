@@ -19,7 +19,7 @@ export function HomePage() {
         <p className="hero-summary">{profile.heroSummary}</p>
         <div className="hero-actions">
           <Link className="button button-primary" href="/about">Explore my experience <ArrowUpRight size={16} /></Link>
-          <a className="button button-quiet" href={resumeDownload.href} download={resumeDownload.filename}><Download size={16} /> Download résumé</a>
+          <a className="button button-quiet" href={resumeDownload.href} download={resumeDownload.filename}><Download size={16} /> Download resume</a>
         </div>
         <p className="availability-indicator"><BriefcaseBusiness size={14} aria-hidden="true" /> Open to full-time opportunities</p>
         <div className="hero-location"><MapPin size={15} /> Mendoza, Argentina</div>

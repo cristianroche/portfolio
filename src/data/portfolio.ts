@@ -33,6 +33,10 @@ export const resumeDownload = {
   href: '/resume.pdf',
   filename: 'Cristian_Roche_Executive_Resume.pdf',
 } as const;
+export const technicalResumeDownload = {
+  href: '/resume-technical.pdf',
+  filename: 'Cristian_Roche_Technical_Resume.pdf',
+} as const;
 export const experience: Experience[] = [
   { company:'Patitas Seguras', role:'CTO & Co-owner', dates:'January 2025 – Present', description:'Defined product and technology direction while leading hands-on development of a pet care marketplace.', highlights:[
     'Defined the technology strategy, software architecture, and MVP scope for a zero-to-one pet care marketplace.',

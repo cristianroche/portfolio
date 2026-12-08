@@ -310,7 +310,12 @@ p { margin-top: 0; }
 .resume-role { color: var(--navy); font-weight: 600; }
 .resume-actions { display: flex; gap: 9px; padding-bottom: 25px; }
 .resume-page .page-intro { padding-bottom: 22px; }
-.resume-page .resume-actions { padding-bottom: 16px; }
+.resume-downloads { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; padding-bottom: 20px; }
+.resume-download-option { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 19px; border: 1px solid var(--border); border-radius: 16px; background: white; }
+.resume-download-primary { border-color: #cbd8e6; background: var(--canvas); }
+.resume-download-option h2 { margin: 0; color: var(--navy); font-size: 17px; }
+.resume-download-option p { max-width: 440px; margin: 6px 0 0; color: var(--slate); font-size: 13px; line-height: 1.6; }
+.resume-print-action { grid-column: 1 / -1; }
 .resume-content { max-width: 940px; padding-top: 4px; padding-bottom: 70px; }
 .resume-block { display: grid; grid-template-columns: 170px 1fr; gap: 22px; padding-block: 22px; border-top: 1px solid var(--border); }
 .resume-block > .section-label { margin: 0; padding-top: 4px; font: 700 10px/1.5 var(--font-body-family); letter-spacing: 1.45px; }
@@ -497,7 +502,9 @@ p { margin-top: 0; }
   .architecture-node { font-size: 11px; }
   .architecture-integrations { grid-template-columns: 1fr; }
   .case-sections h2 { font-size: 22px; }
-  .resume-actions { flex-wrap: wrap; }
+  .resume-downloads { grid-template-columns: 1fr; }
+  .resume-download-option .button { width: 100%; justify-content: center; }
+  .resume-print-action { grid-column: auto; }
   .resume-block { grid-template-columns: 1fr; gap: 13px; }
   .resume-block .career-entry { grid-template-columns: 22px minmax(0,1fr); }
   .resume-career-details { display: block; }

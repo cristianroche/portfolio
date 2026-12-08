@@ -36,7 +36,14 @@ yarn-error.log
 /libpeerconnection.log
 testem.log
 /typings
+/.next/
+/out/
+/build/
+*.tsbuildinfo
 
 # System files
 .DS_Store
 Thumbs.db
+
+# Owner-only source media
+/resources/

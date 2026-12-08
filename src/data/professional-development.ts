@@ -23,6 +23,8 @@ export const formalEducation = {
 } as const;
 
 const anthropicCourses: readonly CourseRecord[] = [
+  { title: 'Claude Academy: Introduction to Model Context Protocol', completionDate: '2026-11', published: true },
+  { title: 'Claude Academy: Model Context Protocol: Advanced topics', completionDate: '2026-11', published: true },
   { title: 'Claude Code in Action', completionDate: '2026-11', published: true },
   { title: 'Claude Platform 101', completionDate: '2026-11', published: true },
   { title: 'Introduction to Claude Tag', completionDate: '2026-11', published: false },
@@ -40,7 +42,7 @@ const udemyCourses: readonly CourseRecord[] = [
 export const professionalDevelopment: readonly DevelopmentGroup[] = [
   {
     title: 'Artificial Intelligence & AI-Assisted Engineering',
-    provider: 'Anthropic — Claude Academy',
+    provider: 'Anthropic',
     type: 'courses',
     courses: anthropicCourses,
   },

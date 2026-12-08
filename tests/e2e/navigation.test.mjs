@@ -1,0 +1,75 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { role, createBrowserPage, visit } from './support.mjs';
+
+const withPage = createBrowserPage();
+const casePaths = ['/work/patitas-seguras', '/work/factoryfix', '/work/k4connect'];
+const fragment = '/work/patitas-seguras#ai-assisted-engineering';
+
+for (const width of [390, 1440]) {
+  test(`navigation, skip link and fragment at ${width}px`, async () => {
+    await withPage(width, async page => {
+      const mobile = width === 390;
+      const current = async (name, exact) => {
+        const actual = await page.evaluate(name => {
+          const nav = [...document.querySelectorAll('header nav')].find(nav => nav.getClientRects().length);
+          const link = [...nav.querySelectorAll('a')].find(link => link.textContent === name);
+          return [link.hasAttribute('data-active'), link.getAttribute('aria-current')];
+        }, name);
+        assert.deepEqual(actual, [true, exact ? 'page' : null]);
+      };
+      const open = async () => {
+        if (mobile) {
+          await role(page, 'button', 'Open navigation menu').click();
+          await page.waitForFunction(() => document.querySelector('header button[aria-expanded=true]'));
+        }
+      };
+      for (const path of casePaths) {
+        await visit(page, path);
+        await open();
+        await current('Work', false);
+      }
+      await visit(page, '/work');
+      await open();
+      await current('Work', true);
+      if (mobile) {
+        await page.focus('header button');
+        await page.keyboard.press('Tab');
+        await page.keyboard.press('Escape');
+        assert.deepEqual(await page.evaluate(() => [
+          document.activeElement.tagName,
+          document.activeElement.getAttribute('aria-expanded'),
+          getComputedStyle(document.activeElement).outlineStyle,
+        ]), ['BUTTON', 'false', 'solid']);
+        await page.keyboard.press('Enter');
+        await page.waitForFunction(() => document.querySelector('header button[aria-expanded=true]'));
+      }
+      await role(page, 'link', 'About').click();
+      await page.waitForFunction(() => location.pathname === '/about');
+      if (mobile) assert.equal(await page.$eval('header button', button => button.getAttribute('aria-expanded')), 'false');
+      await open();
+      await current('About', true);
+
+      await visit(page, '/resume');
+      await page.keyboard.press('Tab');
+      assert.equal(await page.evaluate(() => document.activeElement.textContent), 'Skip to content');
+      await page.keyboard.press('Enter');
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'main');
+
+      await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+      const positioned = () => page.waitForFunction(() => {
+        const target = document.getElementById('ai-assisted-engineering');
+        if (!target) return false;
+        const header = document.querySelector('header').getBoundingClientRect().bottom;
+        const top = target.getBoundingClientRect().top;
+        return top >= header && top < header + 40 && getComputedStyle(document.documentElement).scrollBehavior === 'auto';
+      });
+      await visit(page, fragment);
+      await positioned();
+      await visit(page, '/about');
+      await role(page, 'link', 'Explore my AI-assisted engineering workflow').click();
+      await page.waitForFunction(() => location.hash === '#ai-assisted-engineering');
+      await positioned();
+    });
+  });
+}

@@ -47,3 +47,11 @@ Thumbs.db
 
 # Owner-only source media
 /resources/
+
+# Local-only files retained from the legacy portfolio
+/.vscode/
+/internal/
+/src/assets/
+/public/images/Cristian_Roche.webp
+/public/images/trabajoRemoto.jpeg
+/next-env.d.ts

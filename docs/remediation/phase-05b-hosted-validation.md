@@ -110,3 +110,47 @@ The final application source diff contains only the homepage portrait loading ch
 Lint and typecheck passed in this environment. The regression suite remains pending because the pre-provisioned `puppeteer-core` package was unavailable. Generated production HTML, actual portrait request count, responsive image selection and CLS also remain pending a successful local build/browser check. The owner-provided hosted Lighthouse baseline remains as recorded above. A new Preview deployment should be checked for `fetchpriority="high"` on the hero portrait, one responsive portrait request per navigation, unchanged CLS and any LCP change. Preserve Preview protection and noindex behavior. Do not promote to Production based only on the owner-run Webpack build.
 
 The approved commit is `perf: prioritize homepage LCP image`. Push to `origin/feature/professional-portfolio` triggers a Preview build. The push itself and subsequent deployment state must be confirmed separately from the local commit.
+
+## Final owner assessment and Phase 6 procedure
+
+The owner reports commit `03a104f` was pushed and the updated protected Vercel Preview is operational. The owner performed one new mobile Lighthouse lab run. These single-run values are not medians and do not represent real-user Core Web Vitals. No field LCP, INP or CrUX data was supplied.
+
+| Metric | Previous Preview run | Current Preview run |
+|---|---:|---:|
+| Performance | 82 | 83 |
+| Accessibility | 100 | 100 |
+| Best Practices | 100 | 100 |
+| SEO | 69 | 69 |
+| FCP | 1.1 s | 1.2 s |
+| LCP | 2.9 s | 2.9 s |
+| TBT | 520 ms | 500 ms |
+| CLS | 0 | 0 |
+| Speed Index | 1.8 s | 1.2 s |
+
+The owner accepts LCP 2.9 s and TBT 500 ms as non-blocking mobile performance debt for initial release. These remain above the engineering targets of 2.5 s and 200 ms. No further performance optimization is proposed here. The SEO score of 69 is consistent with the intended Preview indexing restrictions. Preserve Preview `noindex` directives and deployment protection. In production, explicitly verify indexability on the chosen canonical domain.
+
+The owner-reported Production `npm audit --omit=dev` result is zero vulnerabilities. Earlier independent local access to the npm audit endpoint failed DNS resolution. Vercel artifact file inventory and size, updated hosted response headers, and browser regression results are still not independently verified by this workspace. The source tree and image/PDF checksum review show no known included original screenshots or legacy contact data. No known functional, privacy or security blocker remains in the evidence provided, but production artifact inspection remains an unverified control. The final deployment must include that verification.
+
+### Pull request readiness
+
+The repository tracking state showed `origin/feature/professional-portfolio` at commit `03a104f`. No authenticated pull request integration was available, so PR existence, base branch, review approvals, merge queue and required checks are unverified. Confirm a PR targeting `main`, inspect the full diff, ensure required CI and reviews pass, and obtain explicit approval before merge. The current working tree has pre-existing local untracked files. Keep them out of the PR.
+
+### Phase 6 production release checklist
+
+1. Confirm the Preview source SHA is `03a104fb4ca980cb41dfb537ee3d1e5705e72e1e`, deployment environment is Preview, Vercel Authentication protection is active, and Preview remains `noindex`.
+2. Inspect Vercel build output or function file inventory and sizes. Confirm it excludes `src/assets/data/personal_data.json`, the original Patitas captures, `resources/`, editorial drafts and internal files. Verify published-only article routing. Keep the two Insights tracing warnings documented until an independently scoped change is approved.
+3. Complete any outstanding signed-in production regression smoke checks for all public routes, 404, navigation, article publication behavior, download and print, OG images, sitemap, robots, RSS, image loading and browser console. Record checks as owner-run where executed outside this workspace. Verify the PDF SHA-256 remains `38dfa386c54c91ecc836ab3239240e85da63bedf40c94ce8695e8082b78e0bb4` and anonymized image hashes remain as listed above.
+4. Select the intended public HTTPS canonical origin. It has not been specified here. Set `NEXT_PUBLIC_SITE_URL` in Vercel's Production environment to that exact origin with no path, query or fragment. Leave it unset in Preview and keep Vercel system environment variables enabled. Do not invent or substitute the Preview URL as the production domain.
+5. Retain the Next.js framework preset, Node.js 22.x, `npm ci`, `npm run build`, automatic output detection and the default Turbopack build configuration. The owner's Webpack invocation was validation-only.
+6. Merge the approved PR to `main` only after required review and CI pass and the owner approves. Let Vercel perform the Production build with Production environment variables. Record the merge SHA and deployment ID. Do not promote an old Preview artifact if it bypasses the intended Production build/configuration.
+7. On the production origin, verify canonical and Open Graph metadata use the chosen HTTPS host, no Preview or localhost URL is emitted, HTML has no `noindex`, and the production response has no `X-Robots-Tag: noindex`. Check robots, sitemap, RSS, all public routes, published and unknown article routes, OG endpoints, resume PDF and static image responses.
+8. Keep mobile Lighthouse performance 83, LCP 2.9 s and TBT 500 ms recorded as accepted lab performance debt. Do not describe the original targets as met. Establish real-user monitoring only through an approved future process. There is no INP field measurement in this report.
+9. Keep the prior Production deployment available. For a release regression, use Vercel Instant Rollback when eligible, verify the restored routes, canonical and indexing headers, RSS, PDF and images, preserve incident logs, and pause further promotion. If rollback is unavailable, redeploy the last known-good approved commit through the standard Production build.
+
+### Final recommendation
+
+**GO for production with accepted mobile performance debt, conditional on the Phase 6 checks above.** The owner explicitly accepts the remaining LCP and TBT gaps. No unresolved security, privacy or functional blocker is established by the available evidence. Vercel artifact contents, PR review state and production-domain indexing remain unverified and must be checked during the owner-authorized production release procedure. This report does not authorize merging or production promotion.
+
+## Post-release cleanup build validation
+
+On `chore/post-release-cleanup`, the owner ran `npm run build -- --webpack` in an unrestricted local terminal and reports a successful production build generating all 20 pages. This is owner-provided validation for the pending documentation, ignore rules, and resume-label copy changes. The default Turbopack build remains the configured build and was not independently verified here. Earlier local Turbopack failures were caused by workspace worker-port restrictions; the Webpack fallback was expressly used for validation only. No dependencies or build configuration were changed.

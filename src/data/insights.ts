@@ -2,37 +2,41 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { MDXContent } from 'mdx/types';
 import { INSIGHT_CATEGORIES, type InsightCategoryId } from './insight-categories';
+import { routing, type Locale } from '@/i18n/routing';
 
 export { INSIGHT_CATEGORIES };
 export type { InsightCategoryId };
 export type InsightReference = { title: string; url: string };
-export type InsightMetadata = {
+
+export type LocalizedInsightContent = {
   title: string;
-  slug: string;
   description: string;
-  category: InsightCategoryId;
+  contentPath: string;
+  Content: MDXContent;
   tags: string[];
+  references?: InsightReference[];
+  linkedinDiscussionUrl?: string;
+};
+
+/** Language-independent article facts stay separate from each localized editorial version. */
+export type InsightDefinition = {
+  slug: string;
+  category: InsightCategoryId;
   publicationDate: string;
   updatedDate?: string;
   draft: boolean;
-  linkedinDiscussionUrl?: string;
-  references?: InsightReference[];
   coverImage?: string;
   featured?: boolean;
+  localized: Partial<Record<Locale, LocalizedInsightContent>>;
 };
 
-export type InsightDefinition = InsightMetadata & {
-  contentPath: string;
-  Content: MDXContent;
-};
-
-export type PublishedInsight = InsightMetadata & {
+export type PublishedInsight = Omit<InsightDefinition, 'localized'> & LocalizedInsightContent & {
+  locale: Locale;
   readingMinutes: number;
-  Content: MDXContent;
 };
 
-// Add only approved articles here. Imports make the content a local, statically compiled MDX module.
-// Draft entries are validated but filtered from every public surface below.
+// Add only approved articles here. Each locale must have its own editorial copy and local MDX file.
+// Untranslated versions are not published in that locale, and drafts remain excluded everywhere.
 export const insightRegistry: InsightDefinition[] = [];
 
 function isValidDate(value: string): boolean {
@@ -42,11 +46,7 @@ function isValidDate(value: string): boolean {
 }
 
 function isSafeHttpsUrl(value: string): boolean {
-  try {
-    return new URL(value).protocol === 'https:';
-  } catch {
-    return false;
-  }
+  try { return new URL(value).protocol === 'https:'; } catch { return false; }
 }
 
 function isLinkedInUrl(value: string): boolean {
@@ -55,60 +55,62 @@ function isLinkedInUrl(value: string): boolean {
   return hostname === 'linkedin.com' || hostname.endsWith('.linkedin.com');
 }
 
-function validateMetadata(article: InsightDefinition): void {
+function validateContent(slug: string, locale: Locale, content: LocalizedInsightContent): void {
+  if (content.title.trim().length < 5) throw new Error(`Insight ${slug} (${locale}) needs a descriptive title.`);
+  if (content.description.trim().length < 20) throw new Error(`Insight ${slug} (${locale}) needs a description of at least 20 characters.`);
+  if (!Array.isArray(content.tags) || content.tags.some((tag) => !tag.trim())) throw new Error(`Insight ${slug} (${locale}) has invalid tags.`);
+  if (content.linkedinDiscussionUrl && !isLinkedInUrl(content.linkedinDiscussionUrl)) throw new Error(`Insight ${slug} has an invalid LinkedIn discussion URL.`);
+  if (content.references?.some((reference) => !reference.title.trim() || !isSafeHttpsUrl(reference.url))) throw new Error(`Insight ${slug} has an invalid reference.`);
+  if (!content.contentPath.startsWith(`content/insights/${locale}/`) || !content.contentPath.endsWith('.mdx')) {
+    throw new Error(`Insight ${slug} (${locale}) content must be a local MDX file under content/insights/${locale}/.`);
+  }
+  const root = resolve(process.cwd(), `content/insights/${locale}`);
+  const filePath = resolve(process.cwd(), content.contentPath);
+  if (!filePath.startsWith(`${root}/`)) throw new Error(`Insight ${slug} content path must remain inside content/insights/${locale}/.`);
+  if (!existsSync(filePath)) throw new Error(`Insight ${slug} (${locale}) is missing its MDX file at ${content.contentPath}.`);
+}
+
+function validateArticle(article: InsightDefinition): void {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(article.slug)) throw new Error(`Invalid insight slug: ${article.slug}`);
-  if (article.title.trim().length < 5) throw new Error(`Insight ${article.slug} needs a descriptive title.`);
-  if (article.description.trim().length < 20) throw new Error(`Insight ${article.slug} needs a description of at least 20 characters.`);
   if (!INSIGHT_CATEGORIES.some((category) => category.id === article.category)) throw new Error(`Insight ${article.slug} has an unknown category.`);
-  if (!Array.isArray(article.tags) || article.tags.some((tag) => !tag.trim())) throw new Error(`Insight ${article.slug} has invalid tags.`);
   if (!isValidDate(article.publicationDate)) throw new Error(`Insight ${article.slug} needs a valid YYYY-MM-DD publication date.`);
-  if (article.updatedDate && (!isValidDate(article.updatedDate) || article.updatedDate < article.publicationDate)) {
-    throw new Error(`Insight ${article.slug} has an invalid updated date.`);
+  if (article.updatedDate && (!isValidDate(article.updatedDate) || article.updatedDate < article.publicationDate)) throw new Error(`Insight ${article.slug} has an invalid updated date.`);
+  for (const locale of routing.locales) {
+    const content = article.localized[locale];
+    if (content) validateContent(article.slug, locale, content);
   }
-  if (article.linkedinDiscussionUrl && !isLinkedInUrl(article.linkedinDiscussionUrl)) {
-    throw new Error(`Insight ${article.slug} has an invalid LinkedIn discussion URL.`);
-  }
-  if (article.references?.some((reference) => !reference.title.trim() || !isSafeHttpsUrl(reference.url))) {
-    throw new Error(`Insight ${article.slug} has an invalid reference.`);
-  }
+  if (!article.draft && !routing.locales.some((locale) => article.localized[locale])) throw new Error(`Published insight ${article.slug} needs at least one localized version.`);
   if (article.coverImage && (!article.coverImage.startsWith('/images/') || article.coverImage.includes('..'))) throw new Error(`Insight ${article.slug} cover images must be stored under public/images.`);
-  if (!article.contentPath.startsWith('content/insights/') || !article.contentPath.endsWith('.mdx')) {
-    throw new Error(`Insight ${article.slug} content must be a local MDX file under content/insights/.`);
-  }
-  const filePath = resolve(process.cwd(), article.contentPath);
-  if (!filePath.startsWith(resolve(process.cwd(), 'content/insights') + '/')) throw new Error(`Insight ${article.slug} content path must remain inside content/insights/.`);
-  if (!existsSync(filePath)) throw new Error(`Insight ${article.slug} is missing its MDX file at ${article.contentPath}.`);
 }
 
 function calculateReadingMinutes(contentPath: string): number {
-  const source = readFileSync(resolve(process.cwd(), contentPath), 'utf8')
-    .replace(/^import\s.+$/gm, ' ')
-    .replace(/```[\s\S]*?```/g, ' ')
-    .replace(/<[^>]+>/g, ' ');
+  const source = readFileSync(resolve(process.cwd(), contentPath), 'utf8').replace(/^import\s.+$/gm, ' ').replace(/```[\s\S]*?```/g, ' ').replace(/<[^>]+>/g, ' ');
   const wordCount = source.match(/[\p{L}\p{N}’'-]+/gu)?.length ?? 0;
   return Math.max(1, Math.ceil(wordCount / 200));
 }
 
-export function getPublishedInsights(): PublishedInsight[] {
+export function getPublishedInsights(locale: Locale = routing.defaultLocale): PublishedInsight[] {
   const seen = new Set<string>();
   for (const article of insightRegistry) {
-    validateMetadata(article);
+    validateArticle(article);
     if (seen.has(article.slug)) throw new Error(`Duplicate insight slug: ${article.slug}`);
     seen.add(article.slug);
   }
-
-  return insightRegistry
-    .filter((article) => !article.draft)
-    .map((article) => ({ ...article, readingMinutes: calculateReadingMinutes(article.contentPath) }))
+  return insightRegistry.filter((article) => !article.draft && article.localized[locale])
+    .map((article) => ({ ...article, ...article.localized[locale]!, locale, readingMinutes: calculateReadingMinutes(article.localized[locale]!.contentPath) }))
     .sort((first, second) => second.publicationDate.localeCompare(first.publicationDate));
 }
 
-export function findPublishedInsight(slug: string): PublishedInsight | undefined {
-  return getPublishedInsights().find((article) => article.slug === slug);
+export function getAllPublishedInsights(): PublishedInsight[] {
+  return routing.locales.flatMap((locale) => getPublishedInsights(locale));
+}
+
+export function findPublishedInsight(slug: string, locale: Locale = routing.defaultLocale): PublishedInsight | undefined {
+  return getPublishedInsights(locale).find((article) => article.slug === slug);
 }
 
 export function getRelatedInsights(article: PublishedInsight, limit = 3): PublishedInsight[] {
-  return getPublishedInsights()
+  return getPublishedInsights(article.locale)
     .filter((candidate) => candidate.slug !== article.slug)
     .sort((first, second) => {
       const firstScore = Number(first.category === article.category) + first.tags.filter((tag) => article.tags.includes(tag)).length;

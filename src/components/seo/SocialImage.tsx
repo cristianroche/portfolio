@@ -8,6 +8,7 @@ type SocialImageProps = {
   title?: string;
   description?: string;
   location?: string;
+  locale?: 'en' | 'es';
 };
 
 export function createSocialImage({
@@ -15,7 +16,14 @@ export function createSocialImage({
   title = profile.name,
   description = profile.headline,
   location = profile.location,
+  locale = 'en',
 }: SocialImageProps = {}) {
+  const localized = locale === 'es';
+  const role = localized ? 'Liderazgo en Ingeniería | CTO | Gestión de Ingeniería' : 'Engineering Leader | CTO | Engineering Manager';
+  const headline = localized ? 'Formar equipos. Impulsar la tecnología. Generar valor de negocio.' : profile.headline;
+  const socialDescription = localized
+    ? title !== profile.name ? description : 'Líder de ingeniería y CTO con más de 16 años de experiencia en desarrollo de software, gestión de ingeniería, arquitectura y liderazgo práctico.'
+    : profile.heroSummary;
   return new ImageResponse(
     (
       <div style={{
@@ -29,17 +37,17 @@ export function createSocialImage({
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
             <span style={{ fontSize: 23, fontWeight: 700 }}>{profile.name}</span>
-            <span style={{ fontSize: 16, color: '#c9d7e8' }}>Engineering Leader | CTO | Engineering Manager</span>
+            <span style={{ fontSize: 16, color: '#c9d7e8' }}>{role}</span>
           </div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', maxWidth: 1030, gap: 19 }}>
-          <span style={{ color: '#a9c8ec', fontSize: 15, fontWeight: 700, letterSpacing: 3 }}>{eyebrow.toUpperCase()}</span>
+          <span style={{ color: '#a9c8ec', fontSize: 15, fontWeight: 700, letterSpacing: 3 }}>{(localized ? 'LIDERAZGO EN INGENIERÍA' : eyebrow).toUpperCase()}</span>
           <span style={{ fontSize: title.length > 46 ? 47 : 58, fontWeight: 700, lineHeight: 1.12, letterSpacing: -1.8 }}>{title}</span>
-          <span style={{ maxWidth: 950, color: '#e0e9f4', fontSize: 24, lineHeight: 1.4 }}>{description}</span>
+          <span style={{ maxWidth: 950, color: '#e0e9f4', fontSize: 24, lineHeight: 1.4 }}>{localized ? socialDescription : description}</span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid #ffffff38', paddingTop: 20, color: '#d8e3f0', fontSize: 17 }}>
           <span>{location}</span>
-          <span>{profile.headline}</span>
+          <span>{headline}</span>
         </div>
       </div>
     ),

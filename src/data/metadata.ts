@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
 import { absoluteUrl, publicCanonical, siteConfig } from '@/data/site';
+import { getLocale } from 'next-intl/server';
+import { getPathname } from '@/i18n/navigation';
+import { routing } from '@/i18n/routing';
 
 type RouteMetadataInput = {
   title: string;
@@ -11,7 +14,7 @@ type RouteMetadataInput = {
   rss?: { url: string; title: string };
 };
 
-export function createRouteMetadata({
+export async function createRouteMetadata({
   title,
   description,
   path,
@@ -19,18 +22,23 @@ export function createRouteMetadata({
   imagePath = '/og',
   openGraphType = 'website',
   rss,
-}: RouteMetadataInput): Metadata {
-  const canonical = publicCanonical(path);
+}: RouteMetadataInput): Promise<Metadata> {
+  const locale = await getLocale();
+  const localizedPath = getPathname({ locale: locale as 'en' | 'es', href: path as never });
+  const canonical = publicCanonical(localizedPath);
+  const languages = Object.fromEntries(routing.locales.map(item => [item, publicCanonical(getPathname({ locale: item, href: path as never }))]));
   const image = absoluteUrl(imagePath);
   const imageMetadata = image ? [{ url: image, alt: imageAlt }] : undefined;
   const sharingTitle = `${title} | ${siteConfig.name}`;
+  const rssPath = rss ? getPathname({ locale: locale as 'en' | 'es', href: rss.url as never }) : undefined;
 
   return {
     title,
     description,
     alternates: {
       canonical,
-      ...(rss ? { types: { 'application/rss+xml': [rss] } } : {}),
+      languages: { ...languages, 'x-default': publicCanonical(getPathname({ locale: routing.defaultLocale, href: path as never })) },
+      ...(rssPath ? { types: { 'application/rss+xml': rssPath } } : {}),
     },
     robots: siteConfig.noIndex ? { index: false, follow: false, noarchive: true } : undefined,
     openGraph: {
@@ -39,7 +47,7 @@ export function createRouteMetadata({
       description,
       url: canonical,
       siteName: siteConfig.name,
-      locale: 'en_US',
+      locale: locale === 'es' ? 'es_AR' : 'en_US',
       images: imageMetadata,
     },
     twitter: { card: 'summary_large_image', title: sharingTitle, description, images: imageMetadata },

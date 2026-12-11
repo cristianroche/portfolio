@@ -1,0 +1,643 @@
+{
+  "Metadata": {
+    "title": "Cristian Roche — Líder de Ingeniería, CTO y Gerente de Ingeniería",
+    "description": "Líder de ingeniería y CTO con experiencia práctica, con más de 16 años en desarrollo de software. Especializado en gestión de ingeniería, estrategia tecnológica, arquitectura de software e ingeniería asistida por IA. Radicado en Argentina y disponible para oportunidades internacionales.",
+    "aboutTitle": "Sobre mí",
+    "aboutDescription": "Trayectoria, filosofía de liderazgo y enfoque práctico de ingeniería de Cristian Roche.",
+    "workTitle": "Proyectos destacados",
+    "workDescription": "Casos de liderazgo en ingeniería, modernización de plataformas y desarrollo de productos desde cero.",
+    "resumeTitle": "Currículum",
+    "resumeDescription": "Currículum profesional de Cristian Roche, líder de ingeniería, CTO y gerente de ingeniería.",
+    "contactTitle": "Contacto",
+    "contactDescription": "Contacta a Cristian Roche por oportunidades de liderazgo en ingeniería, estrategia tecnológica y desarrollo de software.",
+    "insightsTitle": "Ideas sobre ingeniería, liderazgo e IA",
+    "insightsDescription": "Reflexiones sobre personas, tecnología, estrategia de producto e inteligencia artificial desde la experiencia práctica y el aprendizaje continuo.",
+    "socialImageAlt": "Cristian Roche — líder de ingeniería, CTO y gerente de ingeniería",
+    "siteName": "Cristian Roche"
+  },
+  "Common": {
+    "home": "Inicio",
+    "about": "Sobre mí",
+    "work": "Proyectos",
+    "resume": "Currículum",
+    "insights": "Artículos",
+    "contact": "Contacto",
+    "skip": "Saltar al contenido",
+    "talk": "Conversemos",
+    "notFoundLabel": "PÁGINA NO ENCONTRADA",
+    "notFoundTitle": "Esta página no está disponible.",
+    "notFoundBody": "Es posible que la página haya cambiado de lugar o que la dirección sea incorrecta.",
+    "returnHome": "Volver al inicio",
+    "linkedin": "LinkedIn",
+    "printResume": "Imprimir currículum",
+    "executiveResume": "Currículum ejecutivo",
+    "technicalResume": "Currículum técnico",
+    "downloadExecutive": "Descargar currículum ejecutivo",
+    "downloadTechnical": "Descargar currículum técnico",
+    "executiveAudience": "Orientado a oportunidades de Engineering Manager, Head of Engineering, Director of Engineering y CTO.",
+    "technicalAudience": "Orientado a oportunidades de Lead Software Engineer, Staff Software Engineer, Technical Lead y Software Architect.",
+    "resumeEnglish": "Ambos currículums descargables están disponibles actualmente en inglés.",
+    "downloadResumeVersions": "Descargar versiones del currículum",
+    "brandHome": "CR. — Inicio de Cristian Roche",
+    "location": "Mendoza, Argentina"
+  },
+  "Home": {
+    "headlineLines": [
+      "Formar equipos.",
+      "Impulsar la tecnología.",
+      "Generar valor de negocio."
+    ],
+    "expertise": [
+      {
+        "title": "Liderazgo en Ingeniería",
+        "description": "Crear entornos donde las personas puedan crecer, asumir responsabilidades y liderar.",
+        "capabilities": [
+          "Gestión de personas",
+          "Mentoría y acompañamiento",
+          "Desarrollo de equipos",
+          "Planificación de sucesiones",
+          "Cultura de ingeniería"
+        ]
+      },
+      {
+        "title": "Estrategia tecnológica",
+        "description": "Elegir tecnologías acordes al equipo, el producto y el contexto del negocio.",
+        "capabilities": [
+          "Selección tecnológica",
+          "Decisiones de arquitectura",
+          "Modernización de plataformas",
+          "Dirección técnica",
+          "Ingeniería con foco en costos"
+        ]
+      },
+      {
+        "title": "Arquitectura de software",
+        "description": "Definir límites y patrones claros que permitan evolucionar los sistemas.",
+        "capabilities": [
+          "Microservicios",
+          "Clean Architecture",
+          "Sistemas distribuidos",
+          "Comunicación orientada a eventos",
+          "Diseño de APIs"
+        ]
+      },
+      {
+        "title": "Alineación de producto y negocio",
+        "description": "Convertir las necesidades del producto en entregas y evolución deliberadas.",
+        "capabilities": [
+          "Definición de MVP",
+          "Desarrollo desde cero",
+          "Growth Engineering",
+          "Evolución del producto",
+          "Colaboración con stakeholders"
+        ]
+      },
+      {
+        "title": "Excelencia en ingeniería",
+        "description": "Invertir en calidad, mantenibilidad, rendimiento y validación continua.",
+        "capabilities": [
+          "Ingeniería de rendimiento",
+          "Calidad de código",
+          "Gestión de deuda técnica",
+          "Estandarización de ingeniería",
+          "Aseguramiento de calidad"
+        ]
+      },
+      {
+        "title": "Ingeniería asistida por IA",
+        "description": "Usar IA para apoyar el análisis y la ejecución manteniendo la responsabilidad humana.",
+        "capabilities": [
+          "Decisiones asistidas por IA",
+          "Desarrollo asistido por agentes",
+          "Flujos con supervisión humana",
+          "Pruebas asistidas por IA",
+          "Evaluación de herramientas de IA"
+        ]
+      }
+    ],
+    "leadershipSupport": "Liderar no es generar dependencia. Es ayudar a que las personas desarrollen la confianza, el criterio y la autonomía para alcanzar sus objetivos sin depender de una sola persona.",
+    "role": "Líder de Ingeniería · CTO · Gerente de Ingeniería",
+    "careerHighlights": "Hitos de trayectoria profesional",
+    "insightsLabel": "Artículos"
+  },
+  "Navigation": {
+    "main": "Navegación principal",
+    "mobile": "Navegación móvil",
+    "open": "Abrir menú de navegación",
+    "close": "Cerrar menú de navegación",
+    "language": "Idioma",
+    "switchTo": "Cambiar a {language}"
+  },
+  "Footer": {
+    "rights": "Todos los derechos reservados.",
+    "availability": "Disponible para oportunidades de tiempo completo"
+  },
+  "About": {
+    "principles": [
+      {
+        "title": "Liderar con empatía",
+        "description": "Comprender a las personas antes de gestionar su desempeño."
+      },
+      {
+        "title": "Desarrollar a las personas",
+        "description": "Ayudar a cada persona a reconocer sus fortalezas y aspiraciones profesionales."
+      },
+      {
+        "title": "Promover el desacuerdo constructivo",
+        "description": "Crear un entorno donde sea posible cuestionar decisiones con confianza."
+      },
+      {
+        "title": "Construir autonomía",
+        "description": "Dar contexto, confianza y responsabilidad en lugar de microgestión."
+      },
+      {
+        "title": "Reconocer las contribuciones",
+        "description": "Dar crédito en público y visibilidad a quienes hacen el trabajo."
+      },
+      {
+        "title": "Formar futuros líderes",
+        "description": "Preparar a las personas para asumir responsabilidades y liderar iniciativas."
+      },
+      {
+        "title": "Acompañar el crecimiento profesional",
+        "description": "Celebrar el crecimiento, incluso cuando lleve a alguien fuera del equipo."
+      },
+      {
+        "title": "Mantener el vínculo con la ingeniería",
+        "description": "Conservar profundidad técnica para decidir con criterio y acompañar mejor a los equipos."
+      }
+    ],
+    "leadershipStatement": "Formar líderes, no seguidores.",
+    "leadershipSupport": "Liderar no es generar dependencia. Es ayudar a que las personas desarrollen la confianza, el criterio y la autonomía para alcanzar sus objetivos sin depender de una sola persona.",
+    "leadershipSuccess": "Además de los indicadores de entrega y los resultados de negocio, una señal significativa de mi liderazgo es cuántas personas elegirían volver a trabajar conmigo.",
+    "story2prefix": "Mi camino hacia el liderazgo comenzó con desafíos técnicos y gradualmente se convirtió en la responsabilidad de ayudar a otras personas a crecer. En",
+    "story2suffix": "lideré un equipo de ingeniería multidisciplinario que desarrollaba experiencias de vida conectada para comunidades residenciales de personas mayores en Estados Unidos. Esa experiencia definió mi enfoque de liderazgo técnico, excelencia en ingeniería y desarrollo profesional."
+  },
+  "Work": {
+    "cases": {
+      "patitas-seguras": {
+        "title": "Del concepto a la plataforma: un marketplace de cuidado de mascotas",
+        "summary": "Lideré el desarrollo de un marketplace de cuidado de mascotas desde cero, combinando estrategia tecnológica, definición de producto, arquitectura de microservicios, liderazgo de ingeniería y desarrollo de software asistido por IA."
+      },
+      "factoryfix": {
+        "title": "Modernización de suscripciones y gestión de ingeniería en FactoryFix",
+        "summary": "Gestioné cinco desarrolladores y co-diseñé la modernización de suscripciones; implementé personalmente la aplicación NestJS y automaticé una migración de clientes validada."
+      },
+      "k4connect": {
+        "title": "Liderazgo técnico en un ecosistema de vida conectada",
+        "summary": "Lideré un equipo de ingeniería multidisciplinario en crecimiento en proyectos web, móviles, domótica y Alexa, mientras establecía prácticas de ingeniería y desarrollaba futuros líderes."
+      }
+    },
+    "readCase": "Leer caso de estudio",
+    "clientEngagement": "proyecto para cliente",
+    "media": {
+      "projectVisual": "Imagen del proyecto",
+      "productShowcase": "Marketplace de Patitas Seguras en versiones de escritorio y móvil",
+      "desktop": "Marketplace de escritorio de Patitas Seguras y búsqueda de servicios",
+      "mobile": "Marketplace móvil de Patitas Seguras",
+      "listing": "Publicación de servicio móvil de Patitas Seguras con acceso a reservas",
+      "factoryfixCover": "Ilustración del caso de estudio de FactoryFix",
+      "k4Cover": "Ilustración del caso de estudio de K4Connect"
+    },
+    "caseTags": {
+      "patitas-seguras": [
+        "CTO",
+        "Estrategia de producto",
+        "Microservicios",
+        "Ingeniería asistida por IA",
+        "Marketplace",
+        "Ingeniería de rendimiento"
+      ],
+      "factoryfix": [
+        "Gestión de ingeniería",
+        "NestJS",
+        "Microservicios",
+        "Growth Engineering",
+        "Shape Up"
+      ],
+      "k4connect": [
+        "Liderazgo técnico",
+        "React Native",
+        "AWS",
+        "IoT",
+        "Desarrollo de personas"
+      ]
+    }
+  },
+  "Resume": {
+    "label": "CURRÍCULUM",
+    "availability": "Disponible para oportunidades de liderazgo en ingeniería a tiempo completo.",
+    "profile": "Perfil",
+    "experience": "Experiencia",
+    "competencies": "Competencias principales",
+    "stack": "Tecnologías",
+    "education": "Educación y formación profesional",
+    "note": "El currículum en línea presenta la trayectoria laboral, la educación y el desarrollo profesional verificados. Ambas versiones descargables en PDF están disponibles en inglés.",
+    "summary": "Líder de ingeniería y CTO con participación práctica y más de 16 años de experiencia en desarrollo de software. Combina liderazgo de personas, estrategia tecnológica, definición de producto y decisiones de arquitectura. Experiencia en desarrollo de equipos autónomos, modernización de plataformas complejas y creación de productos desde el concepto hasta el MVP. Aplica ingeniería asistida por IA con responsabilidad humana sobre las decisiones y la calidad.",
+    "title": "Líder de Ingeniería | CTO | Gerente de Ingeniería",
+    "linkedinLabel": "LinkedIn",
+    "expertise": [
+      {
+        "title": "Liderazgo en Ingeniería",
+        "capabilities": "Gestión de personas · Mentoría y acompañamiento · Desarrollo de equipos · Planificación de sucesiones · Cultura de ingeniería"
+      },
+      {
+        "title": "Estrategia tecnológica",
+        "capabilities": "Selección tecnológica · Decisiones de arquitectura · Modernización de plataformas · Dirección técnica · Ingeniería con foco en costos"
+      },
+      {
+        "title": "Arquitectura de software",
+        "capabilities": "Microservicios · Clean Architecture · Sistemas distribuidos · Comunicación orientada a eventos · Diseño de APIs"
+      },
+      {
+        "title": "Alineación de producto y negocio",
+        "capabilities": "Definición de MVP · Desarrollo desde cero · Growth Engineering · Evolución del producto · Colaboración con stakeholders"
+      },
+      {
+        "title": "Excelencia en ingeniería",
+        "capabilities": "Ingeniería de rendimiento · Calidad de código · Gestión de deuda técnica · Estandarización de ingeniería · Aseguramiento de calidad"
+      },
+      {
+        "title": "Ingeniería asistida por IA",
+        "capabilities": "Decisiones asistidas por IA · Desarrollo asistido por agentes · Flujos con supervisión humana · Pruebas asistidas por IA · Evaluación de herramientas de IA"
+      }
+    ]
+  },
+  "Contact": {
+    "label": "CONTACTO",
+    "title": "Construyamos algo significativo.",
+    "intro": "Disponible para oportunidades remotas de tiempo completo con equipos internacionales.",
+    "methods": "Formas de contacto profesional",
+    "connect": "Conectar con Cristian",
+    "interestLabel": "ÁREAS DE INTERÉS",
+    "interestTitle": "Dónde puedo aportar.",
+    "interestItems": [
+      "CTO",
+      "Head of Engineering",
+      "Director of Engineering",
+      "Engineering Manager",
+      "Liderazgo técnico",
+      "Ingeniería asistida por IA"
+    ],
+    "location": "Mendoza, Argentina",
+    "remote": "Disponible para oportunidades remotas internacionales",
+    "email": "CORREO",
+    "linkedin": "LINKEDIN",
+    "resume": "CURRÍCULUM",
+    "download": "Descargar currículum",
+    "interestBody": "Me interesan especialmente las organizaciones que valoran el desarrollo de las personas, la excelencia en ingeniería, la innovación tecnológica y el impacto significativo en el negocio.",
+    "availabilityBody": "Mientras continúo desarrollando Patitas Seguras como un proyecto emprendedor personal fuera de mi horario laboral, estoy plenamente comprometido a asumir un nuevo puesto profesional de tiempo completo como prioridad laboral."
+  },
+  "Insights": {
+    "focus": "TEMAS",
+    "focusTitle": "Temas que exploro",
+    "emptyLabel": "NOTAS EDITORIALES",
+    "emptyTitle": "Una colección en desarrollo.",
+    "empty1": "Estoy preparando una colección de artículos sobre liderazgo en ingeniería, estrategia tecnológica, desarrollo de productos y aplicación práctica de inteligencia artificial en organizaciones de ingeniería.",
+    "empty2": "Los artículos reunirán experiencia profesional, aprendizaje continuo y reflexión crítica.",
+    "follow": "Seguir la conversación en LinkedIn",
+    "allTopics": "Todos los temas",
+    "featured": "Artículo destacado",
+    "readFeatured": "Leer artículo destacado",
+    "readArticle": "Leer artículo",
+    "published": "Artículos publicados",
+    "filter": "Filtrar artículos por categoría",
+    "noCategory": "Todavía no hay artículos publicados en esta categoría.",
+    "by": "Por",
+    "read": "min de lectura",
+    "topics": "Temas del artículo",
+    "updated": "Actualizado",
+    "related": "Artículos relacionados",
+    "back": "Volver a artículos",
+    "references": "Referencias",
+    "discussion": "Continuar la conversación en LinkedIn",
+    "categories": [
+      {
+        "name": "Liderazgo en Ingeniería",
+        "description": "Gestión de personas, mentoría, autonomía, sucesión y cultura de ingeniería."
+      },
+      {
+        "name": "Estrategia tecnológica",
+        "description": "Decisiones de arquitectura, modernización de plataformas, deuda técnica e inversiones tecnológicas."
+      },
+      {
+        "name": "IA y gestión de ingeniería",
+        "description": "Decisiones asistidas por IA, productividad en ingeniería, calidad y supervisión humana."
+      },
+      {
+        "name": "Producto y negocio",
+        "description": "Desarrollo desde cero, estrategia de MVP, Growth Engineering y alineación con el negocio."
+      }
+    ],
+    "description": "Exploro la intersección entre las personas, la tecnología, la estrategia de producto y la inteligencia artificial desde la experiencia práctica y el aprendizaje continuo."
+  },
+  "CaseStudy": {
+    "back": "Proyectos destacados",
+    "context": "CONTEXTO",
+    "employer": "EMPLEADOR",
+    "role": "ROL",
+    "period": "PERÍODO",
+    "overview": "PANORAMA",
+    "outcomesLabel": "RESULTADOS CLAVE",
+    "outcomesTitle": "Trabajo realizado y resultados respaldados.",
+    "technology": "TECNOLOGÍA Y METODOLOGÍA",
+    "toolsTitle": "Herramientas utilizadas.",
+    "contribution": "MI CONTRIBUCIÓN",
+    "contributionTitle": "Dónde enfoqué mi trabajo.",
+    "approach": "DECISIONES Y ENFOQUE",
+    "approachTitle": "Cómo avanzó el trabajo.",
+    "tools": "HERRAMIENTAS Y PRÁCTICAS",
+    "toolsContext": "La tecnología en contexto.",
+    "next": "Explorar los otros casos de estudio",
+    "factoryOverview": "Liderazgo de ingeniería en tres prioridades conectadas.",
+    "k4Overview": "Liderazgo técnico en un ecosistema de vida conectada.",
+    "k4Outcomes": "Aportes técnicos y desarrollo del equipo.",
+    "k4Tools": "TECNOLOGÍA Y LIDERAZGO",
+    "k4ToolsTitle": "Herramientas y prácticas en contexto.",
+    "factorySections": [],
+    "patitas": {},
+    "clientEngagement": "PROYECTO PARA CLIENTE",
+    "caseStudy": "CASO DE ESTUDIO",
+    "factoryPillars": [
+      "Modernización de plataforma",
+      "Gestión de ingeniería",
+      "Growth Engineering"
+    ],
+    "k4Pillars": [
+      "Vida conectada y liderazgo técnico",
+      "Excelencia en ingeniería y crecimiento del equipo",
+      "Desarrollo de personas y sucesión"
+    ],
+    "architecture": {
+      "label": "PANORAMA CONCEPTUAL DE ARQUITECTURA",
+      "title": "Separar la gestión de suscripciones.",
+      "before": "Antes",
+      "after": "Después",
+      "beforeNodes": [
+        "Suscripciones y pagos en Stripe",
+        "API monolítica heredada de Node.js\nGestión de suscripciones integrada"
+      ],
+      "integrationNodes": [
+        "Google Cloud Firestore"
+      ],
+      "decompositionNodes": [
+        "Monolito heredado de Node.js",
+        "Microservicio de suscripciones",
+        "Microservicios adicionales extraídos progresivamente",
+        "Funcionalidad restante del monolito"
+      ],
+      "legacyApi": "API heredada en Node.js",
+      "service": "Microservicio de suscripciones en NestJS",
+      "clean": "Clean Architecture · TypeScript",
+      "maxio": "Gestión de suscripciones · REST y webhooks",
+      "stripe": "Pasarela de pago",
+      "decompositionLabel": "Vista conceptual de la descomposición incremental del monolito",
+      "decompositionTitle": "Descomposición incremental más amplia",
+      "decompositionNote": "Representación conceptual de una extracción progresiva; no es un diagrama exacto de infraestructura ni muestra un reemplazo completo del monolito.",
+      "note": "La vista de suscripciones resume responsabilidades de la aplicación e integraciones. Se omiten intencionalmente detalles de infraestructura cloud."
+    },
+    "dataIntegration": {
+      "label": "INTEGRACIÓN CONCEPTUAL DE DATOS",
+      "title": "Automatizar la adquisición para reducir la carga manual",
+      "aria": "Los ATS de clientes y las APIs REST externas alimentan una ingesta programada de datos que se conecta con la plataforma FactoryFix",
+      "customerAts": "ATS del cliente",
+      "externalApis": "APIs REST externas",
+      "ingestion": "Ingesta programada de datos",
+      "javascript": "Integraciones y scrapers en JavaScript",
+      "python": "Scrapers heredados en Python · cron diario de madrugada",
+      "platform": "Plataforma FactoryFix",
+      "note": "Flujo conceptual de datos; no se representan proveedores, bibliotecas de scraping, infraestructura ni garantías de sincronización específicas."
+    },
+    "k4Ecosystem": {
+      "label": "ECOSISTEMA CONCEPTUAL DEL PRODUCTO",
+      "title": "Experiencias conectadas para residentes",
+      "note": "Panorama del producto, no un diagrama de infraestructura o arquitectura del sistema.",
+      "residents": "Residentes de comunidades para personas mayores",
+      "interfacesLabel": "Cuatro interfaces de producto",
+      "interfaces": [
+        "Aplicación móvil en React Native",
+        "Aplicación web en React",
+        "Alexa Smart Home Skill",
+        "Alexa Resident Services Skill"
+      ],
+      "homeAutomation": "Domótica",
+      "homeAutomationItems": "Cámaras · Ventanas · Puertas · Portones · Timbres · Dispositivos conectados",
+      "residentServices": "Servicios para residentes",
+      "residentServicesItems": "Información · Actividades · Comunicación"
+    },
+    "k4Progression": {
+      "label": "DESARROLLO DEL ROL Y LIDERAZGO",
+      "title": "De la participación práctica al desarrollo de líderes",
+      "stages": [
+        "Ingeniería de software",
+        "Liderazgo técnico",
+        "Desarrollo del equipo",
+        "Desarrollo de liderazgo"
+      ],
+      "context": [
+        "4 → 8 integrantes",
+        "4 interfaces de producto",
+        "2 Alexa Skills",
+        "Distribución en Apple · Google · Amazon"
+      ],
+      "contextLabel": "Contexto del alcance del equipo y del producto",
+      "note": "Estas cifras describen el alcance del equipo y del producto, no métricas de rendimiento del negocio."
+    }
+  },
+  "SEO": {
+    "siteName": "Cristian Roche"
+  },
+  "Career": {
+    "label": "Trayectoria profesional",
+    "clientEngagement": "Proyecto para cliente: {client}",
+    "datesNotStated": "No se especifican fechas independientes para este proyecto.",
+    "caseStudy": "caso de estudio",
+    "roles": [
+      "CTO y cofundador",
+      "Engineering Manager",
+      "Team Lead",
+      "Liderazgo técnico y desarrollo de equipos",
+      "Ingeniería de software y liderazgo técnico frontend",
+      "Ingeniería de software"
+    ],
+    "summaries": [
+      "Lidera la dirección de producto y tecnología, las bases de la plataforma, la ingeniería práctica y el desarrollo del equipo.",
+      "Gestionó cinco desarrolladores y compartió la dirección técnica mientras contribuía a la modernización de suscripciones.",
+      "Lideró seis desarrolladores y apoyó la autonomía del equipo, la modernización de la plataforma y la adquisición de datos.",
+      "Lideró el trabajo del equipo para productos de vida conectada en web, móviles y Alexa.",
+      "Pasó de la ingeniería de software al liderazgo técnico de frontend.",
+      "Consolidó sus bases en desarrollo, pruebas y mantenimiento de servicios Java."
+    ]
+  },
+  "Timeline": {
+    "descriptions": [
+      "Definí la dirección de producto y tecnología mientras lideraba el desarrollo práctico de un marketplace de cuidado de mascotas.",
+      "Gestioné cinco desarrolladores y alineé prioridades de entrega con stakeholders, compartiendo la dirección técnica con el Staff Engineer.",
+      "Lideré seis desarrolladores mediante orientación técnica, mentoría, revisiones de código y participación directa en las entregas.",
+      "Lideré el proyecto de K4Connect en productos de vida conectada, aportando al desarrollo y a las prácticas del equipo.",
+      "Desarrollé software en proyectos para clientes como Fluid, Midawi y Nokia.",
+      "Diseño, desarrollo, pruebas y mantenimiento de servicios Java."
+    ],
+    "highlights": [
+      [
+        "Definí la estrategia tecnológica, la arquitectura de software y el alcance del MVP de un marketplace de cuidado de mascotas desde cero.",
+        "Establecí bases reutilizables para microservicios NestJS con principios de Clean Architecture.",
+        "Lideré la ejecución de ingeniería en un equipo multidisciplinario de una startup en etapa inicial.",
+        "Evolucioné la plataforma hacia un marketplace extensible basado en servicios.",
+        "Trabajé en un equipo inicial de seis personas y usamos comentarios del piloto para mejorar el onboarding.",
+        "Alcanzamos 169 PetLovers registrados a diciembre de 2026.",
+        "Integré análisis, planificación, desarrollo, pruebas y revisión de código asistidos por IA en los flujos de ingeniería.",
+        "Apliqué desarrollo asistido por IA a un asistente de registro de varios pasos y reduje mi tiempo de implementación, en ese caso puntual, de aproximadamente una semana laboral a uno o dos días.",
+        "Lideré investigaciones de rendimiento y optimización entre servicios."
+      ],
+      [
+        "Gestioné y acompañé a cinco desarrolladores, alineé prioridades con stakeholders y compartí la dirección técnica con el Staff Engineer.",
+        "Co-diseñé e implementé personalmente un microservicio de suscripciones con NestJS, Firestore, Maxio y Stripe; automaticé la migración de clientes y la validé con datos reales en preproducción.",
+        "Habilitamos suscripciones flexibles y pruebas gratuitas mientras el equipo colaboraba con Marketing y evolucionaba hacia Growth Engineering."
+      ],
+      [
+        "Lideré seis desarrolladores con orientación técnica, mentoría, revisiones de código y participación directa en las entregas.",
+        "Probé prácticas de Shape Up centradas en la autonomía, la responsabilidad por proyectos y la transparencia, que contribuyeron a su adopción más amplia.",
+        "Apoyé la modernización progresiva del monolito y la adquisición programada de datos ATS y APIs REST con JavaScript y Python para reducir la carga de ingreso manual de clientes."
+      ],
+      [
+        "Lideré entregas en React web, React Native y dos Alexa Skills para comunidades de personas mayores en Estados Unidos; contribuí a domótica y gestioné releases.",
+        "Acompañé el crecimiento del equipo multidisciplinario de cuatro a ocho personas e incorporé estándares de código, revisiones, estrategias de pruebas y prácticas de CI/CD.",
+        "Establecí prácticas estructuradas de desarrollo de personas: reuniones individuales, evaluaciones de desempeño, matrices de carrera y mentoría de liderazgo.",
+        "Gestioné releases en Apple App Store, Google Play Store y distribución de Amazon Alexa Skills; colaboré con stakeholders y residentes de comunidades para personas mayores."
+      ],
+      [
+        "Fluid: Desarrollé aplicaciones con Java, Adobe Flex y PostgreSQL; luego avancé hacia el liderazgo técnico frontend con React, JavaScript y React Native.",
+        "Midawi: Desarrollé aplicaciones con JSP, JavaScript y MySQL. También participé en un proyecto para Nokia.",
+        "Participé en entrevistas técnicas y selección de candidatos a lo largo de mi carrera en GlobalLogic."
+      ],
+      [
+        "Desarrollé y probé servicios Java e interfaces web con MySQL, JSP y JSF; colaboré en requisitos y revisiones de código entre pares."
+      ]
+    ],
+    "roles": [
+      "CTO y cofundador",
+      "Gerente de Ingeniería",
+      "Líder de equipo",
+      "Líder de equipo",
+      "Ingeniero Full Stack",
+      "Desarrollador Java"
+    ]
+  },
+  "Stack": {
+    "label": "Tecnologías",
+    "title": "Herramientas detrás del trabajo.",
+    "areas": [
+      "Lenguajes",
+      "Frameworks",
+      "Arquitectura y APIs",
+      "Datos",
+      "Plataformas y herramientas",
+      "Calidad y entrega",
+      "Integraciones de producto"
+    ]
+  },
+  "Development": {
+    "learning": "Aprender mediante el estudio, la experimentación y la reflexión.",
+    "professional": "Desarrollo profesional",
+    "continuous": "APRENDIZAJE CONTINUO",
+    "growth": "La tecnología evoluciona. El liderazgo también. Creo que crecer profesionalmente requiere aprendizaje, experimentación y reflexión continuos.",
+    "formal": "EDUCACIÓN FORMAL",
+    "graduated": "Graduado en",
+    "selfDirected": "Desarrollo profesional autodirigido",
+    "completed": "Cursos completados",
+    "credential": "Credencial",
+    "credentialId": "ID de credencial: {id}",
+    "completedCount": "{count} cursos completados",
+    "certificate": "Certificado de {title}",
+    "groupTitles": [
+      "Inteligencia artificial e ingeniería asistida por IA",
+      "Ingeniería de software y frameworks modernos",
+      "Liderazgo de ingeniería y gestión de IA"
+    ],
+    "ongoing": "En curso",
+    "degree": "Ingeniero en Sistemas",
+    "description": "Iniciativa de aprendizaje continuo sobre gestión de ingeniería, estrategia tecnológica, desarrollo organizacional y aplicación práctica de inteligencia artificial en organizaciones de ingeniería."
+  },
+  "404": {
+    "title": "Página no encontrada",
+    "label": "PÁGINA NO ENCONTRADA",
+    "heading": "Esta página no está disponible.",
+    "body": "Es posible que la página haya cambiado de lugar o que la dirección sea incorrecta.",
+    "home": "Volver al inicio"
+  },
+  "PatitasVisuals": {
+    "architecture": "ARQUITECTURA DE PLATAFORMA",
+    "architectureTitle": "Panorama conceptual de la arquitectura",
+    "architectureNote": "Los componentes se agrupan por función. No es una topología exacta de infraestructura ni muestra rutas específicas de comunicación entre servicios.",
+    "architectureGroups": [
+      "Frontend",
+      "Capacidades de backend",
+      "Infraestructura y comunicación",
+      "Integraciones externas",
+      "Despliegue"
+    ],
+    "evolution": "EVOLUCIÓN DEL PRODUCTO",
+    "evolutionTitle": "De un MVP enfocado a un marketplace extensible",
+    "initial": "Producto inicial",
+    "mvp": "MVP de cuidado de mascotas",
+    "initialDesc": "Búsqueda de servicios y reservas de cuidado de mascotas",
+    "longTerm": "Dirección a largo plazo",
+    "marketplace": "Marketplace de servicios para mascotas",
+    "longDesc": "Un modelo de publicaciones preparado para incorporar nuevas categorías de servicios",
+    "categoryStatus": "Estado de las categorías de servicios",
+    "categories": [
+      "Guardería y cuidado de mascotas",
+      "Paseo de perros",
+      "Adiestramiento de mascotas",
+      "Otros servicios para mascotas"
+    ],
+    "statuses": [
+      "Implementado",
+      "Planificado",
+      "Planificado",
+      "Posibilidad futura"
+    ],
+    "experience": "EXPERIENCIA DE PRODUCTO",
+    "experienceTitle": "Explorar el marketplace en distintas pantallas",
+    "experienceIntro": "Las capturas muestran la experiencia de búsqueda de servicios, exploración geoespacial y el acceso al flujo de reservas.",
+    "desktop": "Marketplace de escritorio · búsqueda y publicaciones de servicios",
+    "map": "Búsqueda geoespacial · publicaciones y ubicaciones cercanas",
+    "mobile": "Marketplace móvil · búsqueda de servicios",
+    "listing": "Publicación de servicio · detalles y acceso a reservas",
+    "altDesktop": "Marketplace de escritorio de Patitas Seguras con servicios de cuidado de mascotas y búsqueda",
+    "altMap": "Resultados de Patitas Seguras con un mapa para la búsqueda geoespacial de servicios",
+    "altMobile": "Marketplace móvil de Patitas Seguras con búsqueda y servicios para mascotas",
+    "altListing": "Detalles de una publicación de servicio móvil en Patitas Seguras y acceso a reservas",
+    "workflow": "FLUJO DE DESARROLLO ASISTIDO POR IA",
+    "workflowTitle": "Del descubrimiento a una entrega responsable",
+    "workflowTitles": [
+      "Descubrimiento de negocio y producto",
+      "Análisis crítico y cuestionamiento",
+      "Planificación técnica",
+      "Implementación",
+      "Validación visual",
+      "Aseguramiento de calidad",
+      "Gobernanza de ingeniería"
+    ],
+    "workflowDescriptions": [
+      "Conversar con el equipo sobre ideas, requisitos y necesidades del negocio.",
+      "Usar ChatGPT o Claude para cuestionar supuestos, explorar alternativas, identificar riesgos y realizar entrevistas analíticas estructuradas.",
+      "Definir en conjunto requisitos, planes de implementación, restricciones de arquitectura y criterios de aceptación.",
+      "Usar Codex y, cada vez más, Claude Code para apoyar la implementación, refactorización y modificación del código.",
+      "Inspeccionar componentes en Storybook y compararlos con los diseños.",
+      "Realizar pruebas funcionales en staging y UAT, con apoyo de Codex durante las pruebas.",
+      "Revisar personalmente los pull requests para verificar calidad, mantenibilidad, coherencia arquitectónica y corrección."
+    ],
+    "workflowTools": [
+      "Liderado por personas",
+      "Personas + IA",
+      "Personas + IA",
+      "Ingeniería asistida por IA",
+      "Personas + IA",
+      "Personas + IA",
+      "Revisión humana"
+    ],
+    "accountability": "La IA asiste la ejecución. Mantengo la responsabilidad por las decisiones técnicas, la calidad de implementación y la revisión."
+  }
+}

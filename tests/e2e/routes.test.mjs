@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { requireTool } from './tools.mjs';
-import { base, missing, routes, createBrowserPage, visit } from './support.mjs';
+import { base, missing, routes, spanishRoutes, createBrowserPage, visit } from './support.mjs';
 
 const withPage = createBrowserPage();
 const axe = requireTool.resolve('axe-core/axe.min.js');
@@ -12,6 +12,7 @@ for (const width of [320, 390, 768, 1440]) {
     await withPage(width, async page => {
       const errors = [];
       const links = new Set();
+      const missingPaths = new Set([missing, `/es${missing}`]);
       page.on('pageerror', error => errors.push(error.message));
       page.on('console', message => {
         if (message.type() === 'error' && !(page.url().endsWith(missing) && /status of 404/.test(message.text()))) {
@@ -24,12 +25,14 @@ for (const width of [320, 390, 768, 1440]) {
         }
       });
       page.on('response', response => {
-        if (response.url().startsWith(base + '/') && response.status() >= 400 && response.url() !== base + missing) {
+        if (response.url().startsWith(base + '/') && response.status() >= 400 && !missingPaths.has(new URL(response.url()).pathname)) {
           errors.push(`${response.status()} ${response.url()}`);
         }
       });
-      for (const [path, heading] of Object.entries({ ...routes, [missing]: 'This page isn’t available.' })) {
-        await visit(page, path, path === missing ? 404 : 200);
+      const expectedRoutes = { ...routes, ...spanishRoutes, [missing]: 'This page isn’t available.', [`/es${missing}`]: 'Esta página no está disponible.' };
+      for (const [path, heading] of Object.entries(expectedRoutes)) {
+        const isMissing = path === missing || path === `/es${missing}`;
+        await visit(page, path, isMissing ? 404 : 200);
         const rendered = await page.evaluate(async () => {
           await document.fonts.ready;
           const images = [...document.images].filter(image => image.getClientRects().length);
@@ -51,10 +54,11 @@ for (const width of [320, 390, 768, 1440]) {
         assert.ok(rendered.headingVisible, path);
         assert.ok(rendered.scrollWidth <= width, `${path} overflows at ${width}px`);
         assert.deepEqual(rendered.broken, [], path);
-        assert.deepEqual(rendered.nav, width <= 800 ? ['Open navigation menu'] : ['Main navigation']);
+        const spanish = path.startsWith('/es/');
+        assert.deepEqual(rendered.nav, width <= 800 ? [spanish ? 'Navegación móvil' : 'Mobile navigation'] : [spanish ? 'Navegación principal' : 'Main navigation']);
         assert.ok(Math.abs(rendered.footer - rendered.height) < 2, path);
-        if (path === missing) assert.equal(Math.round(rendered.footer), 900);
-        if (path === '/resume' && width <= 800) assert.ok(rendered.font >= 14);
+        if (isMissing) assert.equal(Math.round(rendered.footer), 900);
+        if ((path === '/resume' || path === '/es/resume') && width <= 800) assert.ok(rendered.font >= 14);
         if (width === 1440) {
           for (const href of rendered.links) if (new URL(href).origin === base) links.add(href);
         }

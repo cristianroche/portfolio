@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/i18n/navigation';
 import Image from 'next/image';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { cases, experience } from '@/data/portfolio';
@@ -9,18 +9,25 @@ import { K4ProductEcosystem } from '@/components/ui/K4ProductEcosystem';
 import { K4LeadershipProgression } from '@/components/ui/K4LeadershipProgression';
 import { FactoryFixDataIntegration } from '@/components/ui/FactoryFixDataIntegration';
 import { PatitasSegurasCaseStudy } from './PatitasSegurasCaseStudy';
+import { getLocale, getTranslations } from 'next-intl/server';
+import { getLocalizedCaseCopy } from '@/data/case-locales';
+import { localizeDateRange } from '@/i18n/format';
 
-export function CaseStudyPage({ slug }: { slug: string }) {
+export async function CaseStudyPage({ slug }: { slug: string }) {
+  const locale = await getLocale();
+  const t = await getTranslations('CaseStudy');
+  const localized = getLocalizedCaseCopy(slug, locale);
   const study = cases.find(item => item.slug === slug);
   if (!study) notFound();
-  const role = study.role ?? experience.find(item => item.company === study.company)?.role ?? 'Technical Lead';
+  const copy = localized ?? study;
+  const role = localized?.role ?? (locale === 'es' && slug === 'patitas-seguras' ? 'CTO y cofundador' : undefined) ?? study.role ?? experience.find(item => item.company === study.company)?.role ?? 'Technical Lead';
 
   return <>
     <section className="case-hero wrap">
-      <Link className="back-link" href="/work"><ArrowLeft size={15} /> Selected work</Link>
-      <SectionLabel>{study.client ? `${study.client} · CLIENT ENGAGEMENT` : `${study.company} · CASE STUDY`}</SectionLabel>
-      <h1>{study.title}</h1><p className="case-deck">{study.subtitle ?? study.summary}</p>
-      <div className="case-role">{study.employer && <><span>EMPLOYER</span><strong>{study.employer}</strong></>}<span>ROLE</span><strong>{role}</strong>{study.period && <><span>PERIOD</span><strong>{study.period}</strong></>}</div>
+      <Link className="back-link" href="/work"><ArrowLeft size={15} /> {t('back')}</Link>
+      <SectionLabel>{study.client ? `${study.client} · ${t('clientEngagement').toUpperCase()}` : `${study.company} · ${t('caseStudy').toUpperCase()}`}</SectionLabel>
+      <h1>{copy.title}</h1><p className="case-deck">{copy.subtitle ?? copy.summary}</p>
+      <div className="case-role">{study.employer && <><span>{t('employer')}</span><strong>{study.employer}</strong></>}<span>{t('role')}</span><strong>{role}</strong>{study.period && <><span>{t('period')}</span><strong>{localizeDateRange(study.period, locale)}</strong></>}</div>
     </section>
     {study.slug === 'factoryfix' || study.slug === 'k4connect' ? (
       <div className="case-cover-banner wrap">
@@ -35,35 +42,35 @@ export function CaseStudyPage({ slug }: { slug: string }) {
     ) : study.slug !== 'patitas-seguras' ? (
       <div className={`case-banner case-art-${study.slug}`} aria-hidden="true"><span>{study.company}</span><strong>Care, connected.</strong><i /></div>
     ) : null}
-    {study.slug === 'patitas-seguras' ? <article className="wrap patitas-case-article"><PatitasSegurasCaseStudy /></article> : <article className="case-article wrap">
-      <div className="case-overview"><SectionLabel>CONTEXT</SectionLabel><p>{study.summary}</p>{study.slug === 'k4connect' && <div className="factoryfix-pillars"><span>Connected Living &amp; Technical Leadership</span><span>Engineering Excellence &amp; Team Growth</span><span>People Development &amp; Succession</span></div>}</div>
+    {study.slug === 'patitas-seguras' ? <article className="wrap patitas-case-article"><PatitasSegurasCaseStudy locale={locale} /></article> : <article className="case-article wrap">
+      <div className="case-overview"><SectionLabel>{t('context')}</SectionLabel><p>{copy.summary}</p>{study.slug === 'k4connect' && <div className="factoryfix-pillars"><span>{t('k4Pillars.0')}</span><span>{t('k4Pillars.1')}</span><span>{t('k4Pillars.2')}</span></div>}</div>
       <div className="case-sections">
         {study.slug === 'factoryfix' ? <>
-          <section className="factoryfix-overview"><SectionLabel>OVERVIEW</SectionLabel><h2>Engineering leadership across three connected priorities.</h2><p>{study.body}</p><div className="factoryfix-pillars"><span>Platform Modernization</span><span>Engineering Management</span><span>Growth Engineering</span></div></section>
-          {study.sections?.map((section, index) => <section className="factoryfix-detail" key={section.label}>
+          <section className="factoryfix-overview"><SectionLabel>{t('overview')}</SectionLabel><h2>{t('factoryOverview')}</h2><p>{copy.body}</p><div className="factoryfix-pillars">{(t.raw('factoryPillars') as string[]).map(item => <span key={item}>{item}</span>)}</div></section>
+          {copy.sections?.map((section, index) => <section className="factoryfix-detail" key={section.label}>
             <SectionLabel>{section.label}</SectionLabel><h2>{section.heading}</h2>{section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
             {index === 2 && <FactoryFixArchitecture />}
             {index === 5 && <FactoryFixDataIntegration />}
           </section>)}
-          <section><SectionLabel>KEY OUTCOMES</SectionLabel><h2>Completed work and supported outcomes.</h2><ul className="outcome-list">{study.outcomes?.map(outcome => <li key={outcome}>{outcome}</li>)}</ul></section>
-          <section><SectionLabel>TECHNOLOGY & METHODOLOGY</SectionLabel><h2>Tools used in the work.</h2><div className="technology-tags">{[...new Set([...study.stack.split(', '), ...(study.technologyTags ?? []), ...(study.tags?.filter(tag => tag === 'Shape Up') ?? [])])].map(tag => <span key={tag}>{tag}</span>)}</div></section>
+          <section><SectionLabel>{t('outcomesLabel')}</SectionLabel><h2>{t('outcomesTitle')}</h2><ul className="outcome-list">{copy.outcomes?.map(outcome => <li key={outcome}>{outcome}</li>)}</ul></section>
+          <section><SectionLabel>{t('technology')}</SectionLabel><h2>{t('toolsTitle')}</h2><div className="technology-tags">{[...new Set([...(copy.stack ?? study.stack).split(', '), ...(copy.technologyTags ?? study.technologyTags ?? []), ...(study.tags?.filter(tag => tag === 'Shape Up') ?? [])])].map(tag => <span key={tag}>{tag}</span>)}</div></section>
         </> : study.slug === 'k4connect' ? <>
-          <section className="factoryfix-overview"><SectionLabel>OVERVIEW</SectionLabel><h2>Technical leadership across a connected living ecosystem.</h2><p>{study.body}</p></section>
-          {study.sections?.map((section, index) => <section className="factoryfix-detail" key={section.label}>
+          <section className="factoryfix-overview"><SectionLabel>{t('overview')}</SectionLabel><h2>{t('k4Overview')}</h2><p>{copy.body}</p></section>
+          {copy.sections?.map((section, index) => <section className="factoryfix-detail" key={section.label}>
             <SectionLabel>{section.label}</SectionLabel><h2>{section.heading}</h2>{section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
             {index === 0 && <K4ProductEcosystem />}
             {index === 2 && <K4LeadershipProgression />}
           </section>)}
-          <section><SectionLabel>KEY OUTCOMES</SectionLabel><h2>Technical contributions and team development.</h2><ul className="outcome-list">{study.outcomes?.map(outcome => <li key={outcome}>{outcome}</li>)}</ul></section>
-          <section><SectionLabel>TECHNOLOGY &amp; LEADERSHIP</SectionLabel><h2>Tools and practices in context.</h2><div className="technology-tags">{study.stack.split(', ').map(tag => <span key={tag}>{tag}</span>)}</div></section>
+          <section><SectionLabel>{t('outcomesLabel')}</SectionLabel><h2>{t('k4Outcomes')}</h2><ul className="outcome-list">{copy.outcomes?.map(outcome => <li key={outcome}>{outcome}</li>)}</ul></section>
+          <section><SectionLabel>{t('k4Tools')}</SectionLabel><h2>{t('k4ToolsTitle')}</h2><div className="technology-tags">{(copy.stack ?? study.stack).split(', ').map(tag => <span key={tag}>{tag}</span>)}</div></section>
         </> : <>
-          <section><SectionLabel>MY CONTRIBUTION</SectionLabel><h2>Where I focused.</h2><p>{study.body}</p></section>
-          <section><SectionLabel>DECISIONS & APPROACH</SectionLabel><h2>How the work moved forward.</h2><p>{study.implemented}</p>{study.planned && <p>{study.planned}</p>}</section>
-          <section><SectionLabel>TOOLS & DISCIPLINES</SectionLabel><h2>Technology in context.</h2><p>{study.stack}</p>{study.slug === 'patitas-seguras' && <div className="technology-tags">{study.stack.split(', ').map(tag => <span key={tag}>{tag}</span>)}</div>}</section>
+          <section><SectionLabel>{t('contribution')}</SectionLabel><h2>{t('contributionTitle')}</h2><p>{copy.body}</p></section>
+          <section><SectionLabel>{t('approach')}</SectionLabel><h2>{t('approachTitle')}</h2><p>{copy.implemented}</p>{copy.planned && <p>{copy.planned}</p>}</section>
+          <section><SectionLabel>{t('tools')}</SectionLabel><h2>{t('toolsContext')}</h2><p>{copy.stack ?? study.stack}</p></section>
         </>}
       </div>
     </article>}
-    <section className="case-next"><Link href="/work">Explore the other case studies <ArrowUpRight size={16} /></Link></section>
+    <section className="case-next"><Link href="/work">{t('next')} <ArrowUpRight size={16} /></Link></section>
   </>;
 }
 

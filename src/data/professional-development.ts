@@ -67,7 +67,7 @@ export function getPublishedCourses(group: DevelopmentGroup): CourseRecord[] {
     .sort((first, second) => (second.completionDate ?? '').localeCompare(first.completionDate ?? ''));
 }
 
-export function formatCompletionDate(value: string): string {
+export function formatCompletionDate(value: string, locale = 'en'): string {
   const date = /^\d{4}-\d{2}$/.test(value) ? new Date(`${value}-01T00:00:00Z`) : new Date(`${value}-01-01T00:00:00Z`);
-  return new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(date);
+  return new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(date);
 }

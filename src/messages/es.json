@@ -1,4 +1,11 @@
 {
+  "404": {
+    "title": "Página no encontrada",
+    "label": "PÁGINA NO ENCONTRADA",
+    "heading": "Esta página no está disponible.",
+    "body": "Es posible que la página haya cambiado de lugar o que la dirección sea incorrecta.",
+    "home": "Volver al inicio"
+  },
   "Metadata": {
     "title": "Cristian Roche — Líder de Ingeniería, CTO y Gerente de Ingeniería",
     "description": "Líder de ingeniería y CTO con experiencia práctica, con más de 16 años en desarrollo de software. Especializado en gestión de ingeniería, estrategia tecnológica, arquitectura de software e ingeniería asistida por IA. Radicado en Argentina y disponible para oportunidades internacionales.",
@@ -118,7 +125,51 @@
     "leadershipSupport": "Liderar no es generar dependencia. Es ayudar a que las personas desarrollen la confianza, el criterio y la autonomía para alcanzar sus objetivos sin depender de una sola persona.",
     "role": "Líder de Ingeniería · CTO · Gerente de Ingeniería",
     "careerHighlights": "Hitos de trayectoria profesional",
-    "insightsLabel": "Artículos"
+    "insightsLabel": "Artículos",
+    "label": "LIDERAZGO EN INGENIERÍA",
+    "summary": "Líder de ingeniería y CTO con más de 16 años de experiencia en la creación de equipos, la estrategia tecnológica y el desarrollo de productos de software. Combino liderazgo de personas, arquitectura e ingeniería práctica para generar valor sostenible para el negocio.",
+    "explore": "Conoce mi trayectoria",
+    "download": "Descargar currículum",
+    "availability": "Disponible para un puesto profesional de tiempo completo",
+    "location": "Mendoza, Argentina · Disponible para trabajo remoto",
+    "yearsLabel": "años de experiencia",
+    "leadershipYearsLabel": "años en posiciones de liderazgo",
+    "ctoLabel": "como CTO y cofundador",
+    "impactLabel": "ÁREAS DE ESPECIALIDAD",
+    "impactTitle": "Liderazgo e ingeniería, en conjunto.",
+    "workEyebrow": "PROYECTOS DESTACADOS",
+    "workTitle": "Liderazgo de ingeniería en acción.",
+    "allCaseStudies": "Ver todos los casos",
+    "career": "TRAYECTORIA",
+    "careerTitle": "Una carrera entre las personas y la tecnología.",
+    "careerText": "Desde el desarrollo de software hasta el liderazgo de equipos y el rol de CTO, mantengo cercanía con el trabajo técnico y acompaño a las personas para que puedan dar lo mejor.",
+    "myStory": "Más sobre mí",
+    "leadership": "LIDERAZGO",
+    "leadershipTitle": "Crear las condiciones para que las personas lideren.",
+    "empathy": "Empatía",
+    "trust": "Confianza",
+    "ownership": "Autonomía",
+    "growth": "Desarrollo",
+    "ai": "INGENIERÍA ASISTIDA POR IA",
+    "aiTitle": "Usar IA con criterio y mantener la responsabilidad humana.",
+    "aiSteps": [
+      "Explorar y encuadrar el problema",
+      "Apoyar la implementación con IA",
+      "Validar el comportamiento y la calidad",
+      "Revisar las decisiones con criterio humano"
+    ],
+    "aiDescriptions": [
+      "Aclarar objetivos, límites y alternativas antes de elegir una solución.",
+      "Aplicar herramientas de IA cuando ayudan al equipo durante la implementación.",
+      "Verificar los resultados con pruebas, revisión de código y contexto de producto.",
+      "Mantener la responsabilidad humana sobre las decisiones técnicas y lo que se publica."
+    ],
+    "aiAccountability": "La IA puede acompañar el trabajo de ingeniería. Las personas siguen siendo responsables de las decisiones, la calidad y los resultados.",
+    "insightsTeaser": "Ideas sobre ingeniería, liderazgo, producto e IA.",
+    "exploreInsights": "Ver artículos",
+    "connectLabel": "¿TENÉS UN PROYECTO EN MENTE?",
+    "connectTitle": "Construyamos algo significativo.",
+    "getInTouch": "Hablemos"
   },
   "Navigation": {
     "main": "Navegación principal",
@@ -171,7 +222,33 @@
     "leadershipSupport": "Liderar no es generar dependencia. Es ayudar a que las personas desarrollen la confianza, el criterio y la autonomía para alcanzar sus objetivos sin depender de una sola persona.",
     "leadershipSuccess": "Además de los indicadores de entrega y los resultados de negocio, una señal significativa de mi liderazgo es cuántas personas elegirían volver a trabajar conmigo.",
     "story2prefix": "Mi camino hacia el liderazgo comenzó con desafíos técnicos y gradualmente se convirtió en la responsabilidad de ayudar a otras personas a crecer. En",
-    "story2suffix": "lideré un equipo de ingeniería multidisciplinario que desarrollaba experiencias de vida conectada para comunidades residenciales de personas mayores en Estados Unidos. Esa experiencia definió mi enfoque de liderazgo técnico, excelencia en ingeniería y desarrollo profesional."
+    "story2suffix": "lideré un equipo de ingeniería multidisciplinario que desarrollaba experiencias de vida conectada para comunidades residenciales de personas mayores en Estados Unidos. Esa experiencia definió mi enfoque de liderazgo técnico, excelencia en ingeniería y desarrollo profesional.",
+    "label": "SOBRE MÍ",
+    "title": "Liderazgo en ingeniería con una mirada práctica.",
+    "intro": "Soy líder de ingeniería y CTO, con más de 16 años de experiencia en desarrollo de software, liderazgo de personas y estrategia tecnológica.",
+    "leadership": "MI TRAYECTORIA",
+    "storyTitle": "Personas y tecnología siempre formaron parte de la misma conversación.",
+    "story1": "Comencé mi carrera como ingeniero de software, resolviendo problemas reales de producto y negocio mediante un diseño cuidadoso y una implementación confiable. Con el tiempo, asumí responsabilidades más amplias en dirección técnica, desarrollo de equipos y entrega.",
+    "story3": "Hoy combino gestión de ingeniería con trabajo práctico. Acompaño a los equipos en decisiones de arquitectura y producto, y en las prácticas que permiten entregar software confiable.",
+    "story4": "Como CTO y cofundador de Patitas Seguras, sigo desarrollando un producto y también estoy abierto a un puesto profesional de tiempo completo. Planeo continuar con Patitas Seguras durante mi tiempo personal.",
+    "approachLabel": "MI FORMA DE TRABAJAR",
+    "approachTitle": "Dirección clara y responsabilidad compartida.",
+    "approach1": "Aporto contexto y expectativas, y luego doy espacio para que las personas decidan y crezcan. El liderazgo en ingeniería busca claridad sin concentrar cada decisión en una sola persona.",
+    "approach2": "Mantengo cercanía con la implementación y la arquitectura para que la estrategia tenga en cuenta la realidad del producto, el equipo y los sistemas que operamos.",
+    "aiSection": "INGENIERÍA ASISTIDA POR IA",
+    "aiHeading": "Una herramienta práctica, guiada por el criterio de ingeniería.",
+    "ai1": "Uso herramientas asistidas por IA para apoyar el análisis, la implementación y la validación cuando son adecuadas para la tarea.",
+    "ai2": "La revisión humana sigue siendo central: los equipos verifican los resultados, toman las decisiones técnicas y se responsabilizan por lo que entregan.",
+    "aiLink": "Ver el flujo de trabajo en Patitas Seguras",
+    "leadershipLabel": "FILOSOFÍA DE LIDERAZGO",
+    "leadershipQuestion": "¿Qué puede lograr un equipo sólido?",
+    "beyondLabel": "MÁS ALLÁ DEL ROL",
+    "beyondTitle": "Seguir aprendiendo y construyendo.",
+    "beyondBody": "Valoro la curiosidad, la colaboración directa y la mejora continua. Sigo desarrollando mi práctica en liderazgo de ingeniería, arquitectura e ingeniería asistida por IA.",
+    "career": "TRAYECTORIA",
+    "careerTitle": "El camino recorrido",
+    "careerDescription": "Mi experiencia abarca desarrollo de software, liderazgo técnico y gestión de ingeniería en entornos de producto y de servicios.",
+    "viewResume": "Ver currículum en línea"
   },
   "Work": {
     "cases": {
@@ -222,7 +299,10 @@
         "IoT",
         "Desarrollo de personas"
       ]
-    }
+    },
+    "label": "PROYECTOS DESTACADOS",
+    "title": "Liderazgo de ingeniería en acción.",
+    "intro": "Una selección de proyectos de producto y plataformas que combina liderazgo de ingeniería, dirección técnica y desarrollo práctico."
   },
   "Resume": {
     "label": "CURRÍCULUM",
@@ -329,7 +409,9 @@
         "description": "Desarrollo desde cero, estrategia de MVP, Growth Engineering y alineación con el negocio."
       }
     ],
-    "description": "Exploro la intersección entre las personas, la tecnología, la estrategia de producto y la inteligencia artificial desde la experiencia práctica y el aprendizaje continuo."
+    "description": "Exploro la intersección entre las personas, la tecnología, la estrategia de producto y la inteligencia artificial desde la experiencia práctica y el aprendizaje continuo.",
+    "label": "ARTÍCULOS",
+    "title": "Ideas sobre ingeniería, liderazgo e IA"
   },
   "CaseStudy": {
     "back": "Proyectos destacados",
@@ -558,13 +640,6 @@
     "ongoing": "En curso",
     "degree": "Ingeniero en Sistemas",
     "description": "Iniciativa de aprendizaje continuo sobre gestión de ingeniería, estrategia tecnológica, desarrollo organizacional y aplicación práctica de inteligencia artificial en organizaciones de ingeniería."
-  },
-  "404": {
-    "title": "Página no encontrada",
-    "label": "PÁGINA NO ENCONTRADA",
-    "heading": "Esta página no está disponible.",
-    "body": "Es posible que la página haya cambiado de lugar o que la dirección sea incorrecta.",
-    "home": "Volver al inicio"
   },
   "PatitasVisuals": {
     "architecture": "ARQUITECTURA DE PLATAFORMA",

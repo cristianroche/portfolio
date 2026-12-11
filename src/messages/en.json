@@ -1,4 +1,11 @@
 {
+  "404": {
+    "title": "Page not found",
+    "label": "PAGE NOT FOUND",
+    "heading": "This page isn’t available.",
+    "body": "The page may have moved or the address may be incorrect.",
+    "home": "Return to the homepage"
+  },
   "Metadata": {
     "title": "Cristian Roche — Engineering Leader, CTO & Engineering Manager",
     "description": "Engineering leader and hands-on CTO with 16+ years of software development experience, specializing in engineering management, technology strategy, software architecture, and AI-assisted engineering. Based in Argentina, open to international opportunities.",
@@ -118,7 +125,51 @@
     "leadershipSupport": "Leadership is not about making people dependent on you. It is about helping them develop the confidence, judgment, and autonomy to succeed without you.",
     "role": "Engineering Leader · CTO · Engineering Manager",
     "careerHighlights": "Career highlights",
-    "insightsLabel": "Insights"
+    "insightsLabel": "Insights",
+    "label": "ENGINEERING LEADERSHIP",
+    "summary": "Engineering leader and hands-on CTO with 16+ years of experience building teams, shaping technology, and delivering software products. I bring people leadership, architecture, and practical engineering together to create lasting business value.",
+    "explore": "Explore my story",
+    "download": "Download resume",
+    "availability": "Open to full-time opportunities",
+    "location": "Mendoza, Argentina · Open to remote",
+    "yearsLabel": "years of experience",
+    "leadershipYearsLabel": "years in leadership",
+    "ctoLabel": "as CTO & co-owner",
+    "impactLabel": "AREAS OF EXPERTISE",
+    "impactTitle": "Leadership and engineering, working together.",
+    "workEyebrow": "SELECTED WORK",
+    "workTitle": "Engineering leadership in practice.",
+    "allCaseStudies": "View all case studies",
+    "career": "CAREER",
+    "careerTitle": "A career shaped by people and technology.",
+    "careerText": "From hands-on software engineering to leading teams and serving as CTO, I stay close to the technical work while helping people do their best work.",
+    "myStory": "More about me",
+    "leadership": "LEADERSHIP",
+    "leadershipTitle": "Build the conditions for people to lead.",
+    "empathy": "Empathy",
+    "trust": "Trust",
+    "ownership": "Ownership",
+    "growth": "Growth",
+    "ai": "AI-ASSISTED ENGINEERING",
+    "aiTitle": "Use AI thoughtfully. Keep people accountable.",
+    "aiSteps": [
+      "Explore and frame the problem",
+      "Use AI to support implementation",
+      "Validate behavior and quality",
+      "Review decisions with human judgment"
+    ],
+    "aiDescriptions": [
+      "Clarify goals, constraints, and trade-offs before choosing a solution.",
+      "Apply AI tools where they help the team move through implementation.",
+      "Check outputs through tests, code review, and product context.",
+      "Keep people responsible for technical decisions and what ships."
+    ],
+    "aiAccountability": "AI can support engineering work. People remain accountable for decisions, quality, and outcomes.",
+    "insightsTeaser": "Notes on engineering, leadership, product, and AI.",
+    "exploreInsights": "Explore insights",
+    "connectLabel": "HAVE A PROJECT IN MIND?",
+    "connectTitle": "Let’s build something meaningful.",
+    "getInTouch": "Get in touch"
   },
   "Navigation": {
     "main": "Main navigation",
@@ -171,7 +222,33 @@
     "leadershipSupport": "Leadership is not about making people dependent on you. It is about helping them develop the confidence, judgment, and autonomy to succeed without you.",
     "leadershipSuccess": "Beyond delivery metrics and business outcomes, one meaningful indicator of my leadership is how many people would choose to work with me again.",
     "story2prefix": "My journey into leadership began with technical challenges and gradually evolved into a responsibility for helping others grow. At",
-    "story2suffix": "I led a multidisciplinary engineering team building connected living experiences for senior living communities in the United States. This experience shaped my approach to technical leadership, engineering excellence, and professional development."
+    "story2suffix": "I led a multidisciplinary engineering team building connected living experiences for senior living communities in the United States. This experience shaped my approach to technical leadership, engineering excellence, and professional development.",
+    "label": "ABOUT",
+    "title": "Engineering leadership with a hands-on mindset.",
+    "intro": "I am an engineering leader and CTO with 16+ years of experience across software development, people leadership, and technology strategy.",
+    "leadership": "MY STORY",
+    "storyTitle": "People and technology have always belonged in the same conversation.",
+    "story1": "I began my career as a software engineer, learning to solve real product and business problems through thoughtful design and reliable implementation. Over time, I took on broader responsibility for technical direction, team development, and delivery.",
+    "story3": "Today I combine engineering management and hands-on engineering. I work with teams on architecture, product decisions, and the practices that help people deliver dependable software.",
+    "story4": "As CTO and co-owner of Patitas Seguras, I continue building a product while remaining open to a full-time engineering leadership role. I plan to continue my Patitas Seguras work during my personal time.",
+    "approachLabel": "HOW I WORK",
+    "approachTitle": "Clear direction, shared ownership.",
+    "approach1": "I set context and expectations, then give people room to make decisions and grow. Good engineering leadership creates clarity without concentrating every decision in one person.",
+    "approach2": "I stay close to implementation and architecture so that strategy is grounded in the realities of the product, the team, and the systems we operate.",
+    "aiSection": "AI-ASSISTED ENGINEERING",
+    "aiHeading": "A practical tool, guided by engineering judgment.",
+    "ai1": "I use AI-assisted tools to support analysis, implementation, and validation where they fit the task.",
+    "ai2": "Human review remains central: engineers verify outputs, make technical decisions, and take responsibility for what is delivered.",
+    "aiLink": "See the Patitas Seguras workflow",
+    "leadershipLabel": "LEADERSHIP PHILOSOPHY",
+    "leadershipQuestion": "What does a strong team make possible?",
+    "beyondLabel": "BEYOND THE ROLE",
+    "beyondTitle": "Keep learning. Keep building.",
+    "beyondBody": "I value curiosity, direct collaboration, and steady improvement. I continue to develop my practice across engineering leadership, architecture, and AI-assisted engineering.",
+    "career": "CAREER",
+    "careerTitle": "The path so far",
+    "careerDescription": "My experience spans software engineering, technical leadership, and engineering management across product and client environments.",
+    "viewResume": "View online resume"
   },
   "Work": {
     "cases": {
@@ -222,7 +299,10 @@
         "IoT",
         "People Development"
       ]
-    }
+    },
+    "label": "SELECTED WORK",
+    "title": "Engineering leadership in practice.",
+    "intro": "A selection of product and platform work spanning engineering leadership, technical direction, and hands-on delivery."
   },
   "Resume": {
     "label": "RESUME",
@@ -329,7 +409,9 @@
         "description": "Zero-to-one development, MVP strategy, growth engineering, and business alignment."
       }
     ],
-    "description": "Exploring the intersection of people, technology, product strategy, and artificial intelligence through practical experience and continuous learning."
+    "description": "Exploring the intersection of people, technology, product strategy, and artificial intelligence through practical experience and continuous learning.",
+    "label": "INSIGHTS",
+    "title": "Insights on Engineering, Leadership & AI"
   },
   "CaseStudy": {
     "back": "Selected work",
@@ -558,13 +640,6 @@
     "ongoing": "Ongoing",
     "degree": "Systems Engineer",
     "description": "An ongoing learning initiative focused on engineering management, technology strategy, organizational development, and the practical application of artificial intelligence in engineering organizations."
-  },
-  "404": {
-    "title": "Page not found",
-    "label": "PAGE NOT FOUND",
-    "heading": "This page isn’t available.",
-    "body": "The page may have moved or the address may be incorrect.",
-    "home": "Return to the homepage"
   },
   "PatitasVisuals": {
     "architecture": "PLATFORM ARCHITECTURE",

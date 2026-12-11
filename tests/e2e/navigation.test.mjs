@@ -74,6 +74,26 @@ for (const width of [390, 1440]) {
   });
 }
 
+test('English is the first-visit default while an explicit Spanish choice persists', async () => {
+  await withPage(1440, async page => {
+    await page.setExtraHTTPHeaders({ 'Accept-Language': 'es-AR,es;q=0.9,en;q=0.8' });
+    await visit(page, '/');
+    assert.equal(await page.$eval('html', element => element.lang), 'en');
+    assert.equal(await page.$eval('.desktop-language-switcher button[lang="en"]', element => element.getAttribute('aria-current')), 'true');
+    assert.equal(await page.$eval('.desktop-language-switcher button[lang="es"]', element => element.getAttribute('aria-current')), null);
+    assert.equal(await page.evaluate(() => document.cookie.includes('NEXT_LOCALE=es')), false);
+
+    await role(page, 'button', 'Switch to ES').click();
+    await page.waitForFunction(() => location.pathname === '/es');
+    assert.equal(await page.$eval('html', element => element.lang), 'es');
+    assert.ok(await page.evaluate(() => document.cookie.includes('NEXT_LOCALE=es')));
+
+    await visit(page, '/');
+    assert.equal(new URL(page.url()).pathname, '/es');
+    assert.equal(await page.$eval('.desktop-language-switcher button[lang="es"]', element => element.getAttribute('aria-current')), 'true');
+  });
+});
+
 for (const width of [390, 1440]) {
   test(`language switching preserves route, query, hash and locale preference at ${width}px`, async () => {
     await withPage(width, async page => {

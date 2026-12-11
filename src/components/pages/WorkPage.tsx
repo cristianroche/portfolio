@@ -1,11 +1,13 @@
 import { cases } from '@/data/portfolio';
 import { CaseCard } from '@/components/ui/CaseCard';
 import { PageIntro } from '@/components/ui/PageIntro';
+import { getTranslations } from 'next-intl/server';
 
-export function WorkPage() {
+export async function WorkPage() {
+  const t = await getTranslations('Work');
   return <>
-    <PageIntro label="SELECTED WORK" title="The work is the product. The team is how it gets there.">
-      <p>Three chapters in product building, engineering management and technical leadership.</p>
+    <PageIntro label={t('label')} title={t('title')}>
+      <p>{t('intro')}</p>
     </PageIntro>
     <section className="section wrap work-list">
       <CaseCard study={cases[0]} featured />

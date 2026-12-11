@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { base, origin, routes, createBrowserPage, visit } from './support.mjs';
+import { allRoutes, base, origin, createBrowserPage, visit } from './support.mjs';
 
 const withPage = createBrowserPage();
 const preview = process.env.E2E_PREVIEW_FIXTURES === '1';
 const publishedFixture = '/insights/e2e-fixture-published';
 const draftFixture = '/insights/e2e-fixture-draft';
+const publishedFixtureEs = `/es${publishedFixture}`;
+const draftFixtureEs = `/es${draftFixture}`;
 
 test(`SEO and publication in ${preview ? 'preview fixtures' : 'production'}`, async () => {
   await withPage(1440, async page => {
@@ -23,10 +25,11 @@ test(`SEO and publication in ${preview ? 'preview fixtures' : 'production'}`, as
     }
 
     const urls = await xml('/sitemap.xml', 'urlset', 'url > loc');
-    const feed = await xml('/insights/feed.xml', 'rss', 'item > link');
+    const feeds = await Promise.all(['/insights/feed.xml', '/es/insights/feed.xml'].map(path => xml(path, 'rss', 'item > link')));
+    const feed = feeds.flat();
     assert.equal(new Set(urls).size, urls.length);
     assert.ok(urls.every(url => new URL(url).origin === origin));
-    const articleUrls = urls.filter(url => new URL(url).pathname.startsWith('/insights/'));
+    const articleUrls = urls.filter(url => /^(\/es)?\/insights\//.test(new URL(url).pathname));
     assert.deepEqual([...feed].sort(), [...articleUrls].sort());
 
     const robots = await fetch(base + '/robots.txt');
@@ -36,22 +39,31 @@ test(`SEO and publication in ${preview ? 'preview fixtures' : 'production'}`, as
     if (preview) assert.doesNotMatch(directives, /^Sitemap:/m);
     else assert.ok(directives.includes(`Sitemap: ${origin}/sitemap.xml`));
 
-    await visit(page, '/insights');
-    const catalog = await page.$$eval('main a[href^="/insights/"]', links =>
-      [...new Set(links.map(link => link.getAttribute('href')).filter(path => path !== '/insights/feed.xml'))],
-    );
+    const catalog = [];
+    for (const localePath of ['/insights', '/es/insights']) {
+      await visit(page, localePath);
+      catalog.push(...await page.$$eval('main a[href*="/insights/"]', links =>
+        [...new Set(links.map(link => link.getAttribute('href')).filter(path => !path.endsWith('/feed.xml')))],
+      ));
+    }
     assert.deepEqual(catalog.sort(), articleUrls.map(url => new URL(url).pathname).sort());
 
-    const paths = [...Object.keys(routes), ...catalog];
+    const paths = [...Object.keys(allRoutes), ...catalog];
     assert.deepEqual([...urls].sort(), paths.map(path => origin + path).sort());
     if (preview) {
       assert.ok(catalog.includes(publishedFixture));
       assert.ok(!catalog.includes(draftFixture));
+      assert.ok(catalog.includes(publishedFixtureEs));
+      assert.ok(!catalog.includes(draftFixtureEs));
       await visit(page, draftFixture, 404);
+      await visit(page, draftFixtureEs, 404);
       assert.equal((await fetch(base + '/og' + draftFixture)).status, 404);
+      assert.equal((await fetch(base + '/og' + draftFixtureEs)).status, 404);
       await visit(page, publishedFixture);
       assert.match(await page.$eval('main h1', el => el.textContent), /Published regression fixture/);
       assert.match(await page.$eval('main', el => el.textContent), /This article exists only in the temporary regression build/);
+      await visit(page, publishedFixtureEs);
+      assert.match(await page.$eval('main h1', el => el.textContent), /Artículo de prueba publicado/);
     }
     await visit(page, '/insights/__e2e_missing__', 404);
     assert.equal((await fetch(base + '/og/insights/__e2e_missing__')).status, 404);
@@ -69,12 +81,17 @@ test(`SEO and publication in ${preview ? 'preview fixtures' : 'production'}`, as
           robots: meta('robots'),
           canonical: document.querySelector('link[rel=canonical]')?.href,
           og: ['og:title', 'og:description', 'og:url', 'og:image'].map(meta),
+          alternates: [...document.querySelectorAll('link[rel="alternate"][hreflang]')].map(link => [link.hreflang, link.href]),
           structured: [...document.querySelectorAll('script[type="application/ld+json"]')].map(script => JSON.parse(script.textContent)),
         };
       });
       assert.ok(metadata.title && !titles.has(metadata.title), path);
       assert.ok(metadata.description?.trim() && !descriptions.has(metadata.description), path);
       assert.equal(metadata.canonical, origin + path);
+      assert.ok(metadata.alternates.length >= 2, path);
+      assert.ok(metadata.alternates.some(([language]) => language === 'en'), path);
+      assert.ok(metadata.alternates.some(([language]) => language === 'es'), path);
+      assert.ok(metadata.alternates.some(([language]) => language === 'x-default'), path);
       assert.equal(Boolean(metadata.robots?.includes('noindex')), preview);
       assert.ok(metadata.og.every(Boolean), path);
       assert.equal(new URL(metadata.og[2]).href, origin + path);

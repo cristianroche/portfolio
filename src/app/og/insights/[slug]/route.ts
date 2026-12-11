@@ -1,17 +1,19 @@
 import { notFound } from 'next/navigation';
-import { findPublishedInsight, getPublishedInsights } from '@/data/insights';
+import { findPublishedInsight, getAllPublishedInsights } from '@/data/insights';
 import { createSocialImage } from '@/components/seo/SocialImage';
+import { routing, type Locale } from '@/i18n/routing';
 
-export const dynamic = 'force-static';
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return getPublishedInsights().map(({ slug }) => ({ slug }));
+  return [...new Set(getAllPublishedInsights().map(({ slug }) => slug))].map((slug) => ({ slug }));
 }
 
-export async function GET(_request: Request, { params }: { params: Promise<{ slug: string }> }) {
+export async function GET(request: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const article = findPublishedInsight(slug);
+  const requestedLocale = new URL(request.url).searchParams.get('locale');
+  const locale: Locale = routing.locales.includes(requestedLocale as Locale) ? requestedLocale as Locale : 'en';
+  const article = findPublishedInsight(slug, locale);
   if (!article) notFound();
-  return createSocialImage({ eyebrow: `${article.category} · INSIGHTS`, title: article.title, description: article.description });
+  return createSocialImage({ eyebrow: `${article.category} · ${locale === 'es' ? 'ARTÍCULOS' : 'INSIGHTS'}`, title: article.title, description: article.description, locale });
 }

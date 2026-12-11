@@ -1,60 +1,66 @@
 import Image from 'next/image';
 import { formalEducation, formatCompletionDate, getPublishedCourses, professionalDevelopment, type DevelopmentGroup } from '@/data/professional-development';
 import { SectionLabel } from '@/components/ui/SectionLabel';
+import { getLocale, getTranslations } from 'next-intl/server';
 
-function DevelopmentGroups({ compact = false }: { compact?: boolean }) {
+async function DevelopmentGroups({ compact = false }: { compact?: boolean }) {
+  const locale = await getLocale();
+  const t = await getTranslations('Development');
   return (
     <div className={`development-groups${compact ? ' development-groups-compact' : ''}`}>
-      {professionalDevelopment.map((group) => <DevelopmentGroupView group={group} compact={compact} key={group.title} />)}
+      {professionalDevelopment.map((group, index) => <DevelopmentGroupView group={group} compact={compact} locale={locale} labels={t} index={index} key={group.title} />)}
     </div>
   );
 }
 
-function DevelopmentGroupView({ group, compact }: { group: DevelopmentGroup; compact: boolean }) {
+function DevelopmentGroupView({ group, compact, locale, labels, index }: { group: DevelopmentGroup; compact: boolean; locale: string; labels: Awaited<ReturnType<typeof getTranslations>>; index: number }) {
   const courses = getPublishedCourses(group);
+  const titles = labels.raw('groupTitles') as string[];
   return (
     <section className="development-group">
-      <div className="development-group-heading"><h3>{group.title}</h3>{group.status && <span>{group.status}</span>}</div>
+      <div className="development-group-heading"><h3>{titles[index] ?? group.title}</h3>{group.status && <span>{labels('ongoing')}</span>}</div>
       {group.provider && <p className="development-provider">{group.provider}</p>}
-      {group.type === 'self-directed' && <p className="development-provider">Self-directed professional development</p>}
-      {courses.length > 0 && <><span className="development-course-label">Completed courses</span><ul>{courses.map((course) => <li key={course.title}>
+      {group.type === 'self-directed' && <p className="development-provider">{labels('selfDirected')}</p>}
+      {courses.length > 0 && <><span className="development-course-label">{labels('completed')}</span><ul>{courses.map((course) => <li key={course.title}>
         <span>{course.title}</span>
-        {course.completionDate && <time dateTime={course.completionDate}>{formatCompletionDate(course.completionDate)}</time>}
-        {course.credentialUrl && <a href={course.credentialUrl} target="_blank" rel="noreferrer">Credential</a>}
-        {course.credentialId && <span className="development-credential-id">Credential ID: {course.credentialId}</span>}
-        {course.certificateImage && <Image className="development-certificate" src={course.certificateImage} alt={`Certificate for ${course.title}`} width={480} height={320} />}
+        {course.completionDate && <time dateTime={course.completionDate}>{formatCompletionDate(course.completionDate, locale)}</time>}
+        {course.credentialUrl && <a href={course.credentialUrl} target="_blank" rel="noreferrer">{labels('credential')}</a>}
+        {course.credentialId && <span className="development-credential-id">{labels('credentialId', { id: course.credentialId })}</span>}
+        {course.certificateImage && <Image className="development-certificate" src={course.certificateImage} alt={labels('certificate', { title: course.title })} width={480} height={320} />}
       </li>)}</ul></>}
-      {group.description && <p>{group.description}</p>}
-      {compact && courses.length > 0 && <span className="development-course-count">{courses.length} completed courses</span>}
+      {group.description && <p>{labels('description')}</p>}
+      {compact && courses.length > 0 && <span className="development-course-count">{labels('completedCount', { count: courses.length })}</span>}
     </section>
   );
 }
 
-export function ProfessionalDevelopment({ compact = false }: { compact?: boolean }) {
+export async function ProfessionalDevelopment({ compact = false }: { compact?: boolean }) {
+  const t = await getTranslations('Development');
   return (
     <section className={`professional-development${compact ? ' professional-development-compact' : ''}`} aria-labelledby="professional-development-heading">
       <div className="professional-development-intro">
-        {!compact && <SectionLabel>CONTINUOUS LEARNING</SectionLabel>}
-        <h2 id="professional-development-heading">{compact ? 'Professional development' : 'Learning through study, experimentation, and reflection.'}</h2>
-        {!compact && <p>Technology evolves. Leadership evolves. I believe professional growth requires continuous learning, experimentation, and reflection.</p>}
+        {!compact && <SectionLabel>{t('continuous')}</SectionLabel>}
+        <h2 id="professional-development-heading">{compact ? t('professional') : t('learning')}</h2>
+        {!compact && <p>{t('growth')}</p>}
       </div>
       <div className="development-education">
-        <span className="development-type">FORMAL EDUCATION</span>
-        <h3>{formalEducation.degree}</h3>
-        <p>{formalEducation.institution} <span aria-hidden="true">·</span> Graduated {formalEducation.graduationYear}</p>
+        <span className="development-type">{t('formal')}</span>
+        <h3>{t('degree')}</h3>
+        <p>{formalEducation.institution} <span aria-hidden="true">·</span> {t('graduated')} {formalEducation.graduationYear}</p>
       </div>
       <DevelopmentGroups compact={compact} />
     </section>
   );
 }
 
-export function ResumeDevelopment() {
+export async function ResumeDevelopment() {
+  const t = await getTranslations('Development');
   return (
     <div className="resume-development-content">
       <div className="resume-development-education">
-        <span className="development-type">FORMAL EDUCATION</span>
-        <h3>{formalEducation.degree}</h3>
-        <p>{formalEducation.institution} · Graduated {formalEducation.graduationYear}</p>
+        <span className="development-type">{t('formal')}</span>
+        <h3>{t('degree')}</h3>
+        <p>{formalEducation.institution} · {t('graduated')} {formalEducation.graduationYear}</p>
       </div>
       <DevelopmentGroups compact />
     </div>

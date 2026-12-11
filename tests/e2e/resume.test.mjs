@@ -8,13 +8,21 @@ import { base, role, createBrowserPage, visit } from './support.mjs';
 const withPage = createBrowserPage();
 const work = process.env.E2E_WORK;
 
-test('resume download serves the original PDF and uses its suggested filename', async () => {
-  const response = await fetch(base + '/resume.pdf');
-  assert.equal(response.status, 200);
-  assert.match(response.headers.get('content-type'), /^application\/pdf\b/);
-  const bytes = Buffer.from(await response.arrayBuffer());
-  assert.equal(bytes.subarray(0, 5).toString(), '%PDF-');
-  assert.deepEqual(bytes, await readFile('public/resume.pdf'));
+test('executive and technical resume downloads serve the original PDFs and suggest stable filenames', async () => {
+  const options = [
+    { url: '/resume.pdf', file: 'Cristian_Roche_Executive_Resume.pdf', label: 'Download Executive Resume' },
+    { url: '/resume-technical.pdf', file: 'Cristian_Roche_Technical_Resume.pdf', label: 'Download Technical Resume' },
+  ];
+  const files = new Map();
+  for (const option of options) {
+    const response = await fetch(base + option.url);
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('content-type'), /^application\/pdf\b/);
+    const bytes = Buffer.from(await response.arrayBuffer());
+    assert.equal(bytes.subarray(0, 5).toString(), '%PDF-');
+    assert.deepEqual(bytes, await readFile(`public${option.url}`));
+    files.set(option.file, bytes);
+  }
 
   await withPage(390, async page => {
     await visit(page, '/resume');
@@ -22,18 +30,24 @@ test('resume download serves the original PDF and uses its suggested filename', 
     await mkdir(directory);
     const session = await page.createCDPSession();
     await session.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: directory, eventsEnabled: true });
-    const completed = new Promise((resolve, reject) => {
-      const timeout = setTimeout(() => reject(new Error('Download did not finish')), 10_000);
-      session.on('Browser.downloadProgress', event => {
-        if (event.state === 'inProgress') return;
-        clearTimeout(timeout);
-        if (event.state === 'completed') resolve(event);
-        else reject(new Error(`Download ended in state ${event.state}`));
+    for (const option of options) {
+      assert.deepEqual(await page.$$eval('main a[download]', links => links.map(link => [link.getAttribute('href'), link.getAttribute('download')]),), options.map(({ url, file }) => [url, file]));
+      const downloadPromise = new Promise((resolve, reject) => {
+        const timeout = setTimeout(() => reject(new Error('Download did not finish')), 10_000);
+        const listener = event => {
+          if (event.state === 'inProgress') return;
+          clearTimeout(timeout);
+          session.off('Browser.downloadProgress', listener);
+          if (event.state === 'completed') resolve(event);
+          else reject(new Error(`Download ended in state ${event.state}`));
+        };
+        session.on('Browser.downloadProgress', listener);
       });
-    });
-    const [download] = await Promise.all([completed, role(page, 'link', 'Download PDF').click()]);
-    assert.deepEqual(await readFile(download.filePath ?? join(directory, 'Cristian_Roche_Executive_Resume.pdf')), bytes);
-    assert.equal(download.filePath?.split(/[\\/]/).at(-1) ?? 'Cristian_Roche_Executive_Resume.pdf', 'Cristian_Roche_Executive_Resume.pdf');
+      const [download] = await Promise.all([downloadPromise, role(page, 'link', option.label).click()]);
+      const downloadedPath = download.filePath ?? join(directory, option.file);
+      assert.deepEqual(await readFile(downloadedPath), files.get(option.file));
+      assert.equal(download.filePath?.split(/[\\/]/).at(-1) ?? option.file, option.file);
+    }
   });
 });
 

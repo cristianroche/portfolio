@@ -34,15 +34,22 @@ async function addPublishingFixtures(project) {
   const registryPath = join(project, 'src/data/insights.ts');
   const registry = await readFile(registryPath, 'utf8');
   const fixtures = [
-    { slug: 'e2e-fixture-published', title: 'Published regression fixture', draft: false },
-    { slug: 'e2e-fixture-draft', title: 'Draft regression fixture', draft: true },
+    { slug: 'e2e-fixture-published', draft: false },
+    { slug: 'e2e-fixture-draft', draft: true },
   ];
   const additions = [];
   for (const [index, item] of fixtures.entries()) {
-    const contentPath = `content/insights/${item.slug}.mdx`;
-    await writeFile(join(project, contentPath), 'This article exists only in the temporary regression build.\n', { flag: 'wx' });
-    const metadata = { ...item, contentPath, description: 'An isolated fixture for testing editorial publication behavior.', category: 'engineering-leadership', tags: ['regression'], publicationDate: '2026-01-01' };
-    additions.push(`import Fixture${index} from '../../${contentPath}';\ninsightRegistry.push({ ...${JSON.stringify(metadata)}, Content: Fixture${index} });`);
+    const contentPaths = {};
+    const imports = [];
+    for (const locale of ['en', 'es']) {
+      const contentPath = `content/insights/${locale}/${item.slug}.mdx`;
+      await import('node:fs/promises').then(({ mkdir }) => mkdir(join(project, `content/insights/${locale}`), { recursive: true }));
+      await writeFile(join(project, contentPath), `This ${locale} article exists only in the temporary regression build.\n`, { flag: 'wx' });
+      contentPaths[locale] = contentPath;
+      imports.push(`import Fixture${index}${locale.toUpperCase()} from '../../${contentPath}';`);
+    }
+    const metadata = { ...item, slug: item.slug, description: 'An isolated fixture for testing editorial publication behavior.', category: 'engineering-leadership', tags: ['regression'], publicationDate: '2026-01-01' };
+    additions.push(`${imports.join('\n')}\ninsightRegistry.push({ ...${JSON.stringify(metadata)}, localized: { en: { title: 'Published regression fixture', description: 'An isolated English fixture for editorial publication behavior.', contentPath: ${JSON.stringify(contentPaths.en)}, Content: Fixture${index}EN, tags: ['regression'] }, es: { title: 'Artículo de prueba publicado', description: 'Una prueba aislada para validar la publicación editorial.', contentPath: ${JSON.stringify(contentPaths.es)}, Content: Fixture${index}ES, tags: ['regresión'] } } });`);
   }
   await writeFile(registryPath, `${registry}\n${additions.join('\n')}\n`);
 }
